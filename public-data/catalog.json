@@ -1,8 +1,50 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T09:06:41.203Z",
-  "version": "04966d82",
+  "generatedAt": "2026-12-13T09:54:46.819Z",
+  "version": "a2f8afee",
   "products": [
+    {
+      "id": "cmxlm5qca004tkh1s423xx76l",
+      "slug": "ترافل-چیکن-gpvutw",
+      "name": "ترافل چیکن",
+      "shortDescription": null,
+      "fullDescription": "مرغ مرينت شده،موزارلا،قارچ,سس ترافل، فلفل دلمه، زيتون",
+      "price": 995000,
+      "isPinned": false,
+      "pinOrder": null,
+      "viewCount": 0,
+      "tags": [],
+      "material": null,
+      "colors": [],
+      "seller": {
+        "id": "cmv6qp1vu000pd21s18z3do45",
+        "slug": "pibo-vem-nu",
+        "storeName": "pibo"
+      },
+      "images": [
+        {
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlm5qca004tkh1s423xx76l/images/viLz0p2xv5HPUxUQ.webp",
+          "isPrimary": true
+        }
+      ],
+      "models": [
+        {
+          "kind": "GLB",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlm5qca004tkh1s423xx76l/models/AJMvz47NHzPMArb1.glb"
+        },
+        {
+          "kind": "USDZ",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlm5qca004tkh1s423xx76l/models/0admoa3qOX8IkpaD.usdz"
+        }
+      ],
+      "dimensions": {
+        "widthM": 0.3,
+        "heightM": 0.02,
+        "depthM": 0.3,
+        "realWorldScale": true
+      },
+      "publishedAt": "2026-12-13T09:07:20.568Z"
+    },
     {
       "id": "cmxlhic1p000hkh1sjtanva4l",
       "slug": "پستو-استیک-duqjtp",
@@ -117,7 +159,7 @@
       "price": 125000000,
       "isPinned": true,
       "pinOrder": 1,
-      "viewCount": 86,
+      "viewCount": 87,
       "tags": [],
       "material": "choob va parche",
       "colors": [
@@ -156,12 +198,12 @@
       "publishedAt": "2026-10-09T04:45:55.758Z"
     },
     {
-      "id": "cmxlm5qca004tkh1s423xx76l",
-      "slug": "ترافل-چیکن-gpvutw",
-      "name": "ترافل چیکن",
+      "id": "cmxlmgqun005nkh1sxy8nys6u",
+      "slug": "بوفالو-چیکن-mntnil",
+      "name": "بوفالو چیکن",
       "shortDescription": null,
-      "fullDescription": "مرغ مرينت شده،موزارلا،قارچ,سس ترافل، فلفل دلمه، زيتون",
-      "price": 995000,
+      "fullDescription": "مرغ مرينيت شده، موزارلا، سس بوفالو، فلفل هالوپينو",
+      "price": 930000,
       "isPinned": false,
       "pinOrder": null,
       "viewCount": 0,
@@ -175,18 +217,18 @@
       },
       "images": [
         {
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlm5qca004tkh1s423xx76l/images/viLz0p2xv5HPUxUQ.webp",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlmgqun005nkh1sxy8nys6u/images/7NwPGlCc3SmUyJWc.webp",
           "isPrimary": true
         }
       ],
       "models": [
         {
           "kind": "GLB",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlm5qca004tkh1s423xx76l/models/AJMvz47NHzPMArb1.glb"
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlmgqun005nkh1sxy8nys6u/models/XJp3CfJm7tw2Ovo9.glb"
         },
         {
           "kind": "USDZ",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlm5qca004tkh1s423xx76l/models/0admoa3qOX8IkpaD.usdz"
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlmgqun005nkh1sxy8nys6u/models/MRhqIz3Atvw9NmI_.usdz"
         }
       ],
       "dimensions": {
@@ -199,18 +241,6 @@
     }
   ],
   "sellers": [
-    {
-      "id": "cmv2io3rl001jer2a2ks8zmlc",
-      "slug": "آرتیکا-گالری-oy4xyc",
-      "storeName": "آرتیکا گالری",
-      "description": "فروش وسايل سفالى، پلى استر و وسايل چوبى با طرح و رنگ دلخواه",
-      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv2io3rl001jer2a2ks8zmlc/logo/qcTmGmujk79r7gu5.png",
-      "themeColor": "#50010c",
-      "contactEmail": "artica@gmail.com",
-      "contactPhone": "09104000735",
-      "address": null,
-      "socialLinks": {}
-    },
     {
       "id": "cmur9nu1k0013zmxss9ieedbj",
       "slug": "فروشگاه-پیکسل-2zkgny",
@@ -233,6 +263,18 @@
       "contactEmail": "pizzapibo@gmail.com",
       "contactPhone": "",
       "address": "تبریز، ولیعصر، خیابان فروغی، به سمت فلکه همافر، روبروی مسجد",
+      "socialLinks": {}
+    },
+    {
+      "id": "cmv2io3rl001jer2a2ks8zmlc",
+      "slug": "آرتیکا-گالری-oy4xyc",
+      "storeName": "آرتیکا گالری",
+      "description": "فروش وسايل سفالى، پلى استر و وسايل چوبى با طرح و رنگ دلخواه",
+      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv2io3rl001jer2a2ks8zmlc/logo/qcTmGmujk79r7gu5.png",
+      "themeColor": "#50010c",
+      "contactEmail": "artica@gmail.com",
+      "contactPhone": "09104000735",
+      "address": null,
       "socialLinks": {}
     }
   ],
