@@ -4,6 +4,7 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./styles/global.css";
 import "./styles/redesign.css";
+import "./styles/pinterest.css";
 
 // Preserve compatibility with legacy links that used HashRouter URLs such as /#/products/slug.
 if (typeof window !== "undefined" && window.location.hash.startsWith("#/")) {

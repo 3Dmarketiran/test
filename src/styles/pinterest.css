@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Pinterest-style layer — loaded LAST, overrides global.css / redesign.css
+   Grid: 4px base unit. Spacing scale: 4 · 8 · 12 · 16 · 24 · 32 · 48
+   Radii: 16 (media/cards) · 24 (pills/buttons) · 32 (hero, big surfaces)
+   Type:  12/16 · 14/20 · 16/24 · 20/28 · 28/36 · 40/48
+   Palette: #fff bg · #111 text · #767676 muted · #e9e9e9 fill · #e60023 brand
+   ========================================================================== */
+
+:root{
+  --pin-red:#e60023; --pin-red-hover:#c8001e; --pin-red-press:#ad081b;
+  --pin-ink:#111; --pin-muted:#767676; --pin-fill:#e9e9e9; --pin-fill-hover:#e1e1e1;
+  --pin-line:#e9e9e9; --pin-focus:#0074e8;
+  --pin-r-card:16px; --pin-r-pill:24px; --pin-r-hero:32px;
+  --pin-col:236px; --pin-gap:16px;
+
+  --neo-bg:#fff; --neo-surface:#fff; --neo-surface-2:#f7f7f7;
+  --neo-text:#111; --neo-text-strong:#111; --neo-muted:#767676;
+  --neo-border:#e9e9e9; --neo-border-strong:#cdcdcd;
+  --neo-blue:#e60023; --neo-blue-dark:#ad081b;
+  --content-width:1520px; --radius:16px; --header-height:80px;
+}
+html body{background:#fff;color:var(--pin-ink);}
+html body .container{width:min(calc(100% - 48px),var(--content-width));}
+html body :focus-visible{outline:2px solid var(--pin-focus);outline-offset:2px;box-shadow:none;}
+html body ::selection{background:rgba(230,0,35,.14);}
+
+/* ---------- Header ---------- */
+html body .site-header{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:0 1px 0 var(--pin-line);}
+html body .site-header__inner{min-height:80px;padding:16px 0;gap:8px;flex-wrap:nowrap;}
+html body .brand{min-width:0;gap:8px;font-size:16px;line-height:24px;font-weight:700;color:var(--pin-ink);padding:8px;border-radius:var(--pin-r-pill);}
+html body .brand:hover{background:var(--pin-fill);}
+html body .brand__logo{width:40px!important;height:40px!important;border-radius:12px!important;}
+html body .nav-links{flex:0 0 auto;justify-content:flex-start;}
+html body .nav-links__inner{gap:4px!important;}
+html body .nav-links a{height:48px;display:inline-flex;align-items:center;padding:0 16px;border-radius:var(--pin-r-pill);font-size:16px;line-height:24px;font-weight:600;color:var(--pin-ink);transition:background-color .15s ease;}
+html body .nav-links a:hover{background:var(--pin-fill);color:var(--pin-ink);}
+html body .nav-links a.active{background:var(--pin-ink);color:#fff;}
+html body .header-search{flex:1 1 240px;width:auto;max-width:none;min-width:160px;height:48px;padding:0 16px;gap:8px;border:0;border-radius:var(--pin-r-pill);background:var(--pin-fill);color:var(--pin-muted);transition:background-color .15s ease;}
+html body .header-search:hover{background:var(--pin-fill-hover);}
+html body .header-search:focus-within{background:#fff;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--pin-focus);}
+html body .header-search a{flex:1;min-width:0;font-size:16px;line-height:24px;color:var(--pin-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html body .header-actions{min-width:0;gap:8px!important;}
+
+/* ---------- Buttons ---------- */
+html body .btn{min-height:48px;padding:0 16px;gap:8px;border:0;border-radius:var(--pin-r-pill);font-size:16px;line-height:24px;font-weight:600;background:var(--pin-fill);color:var(--pin-ink);box-shadow:none;transition:background-color .15s ease,transform .1s ease;}
+html body .btn:hover{background:var(--pin-fill-hover);}
+html body .btn:active{transform:scale(.97);}
+html body .btn-sm{min-height:40px;padding:0 16px;font-size:14px;line-height:20px;}
+html body .btn-primary{background:var(--pin-red);color:#fff;}
+html body .btn-primary:hover{background:var(--pin-red-hover);color:#fff;}
+html body .btn-primary:active{background:var(--pin-red-press);}
+html body .btn-outline{background:var(--pin-fill);color:var(--pin-ink);}
+
+/* ---------- Pills / chips ---------- */
+html body .pill,html body .chip{min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--pin-fill);color:var(--pin-ink);font-size:14px;line-height:20px;font-weight:600;box-shadow:none;transition:background-color .15s ease;}
+html body .pill:hover,html body .chip:hover{background:var(--pin-fill-hover);}
+html body .pill.active,html body .chip.active,html body .pill.is-active,html body .chip.is-active{background:var(--pin-ink);color:#fff;}
+html body .pill-row{gap:8px;}
+
+/* ---------- Sections / headings ---------- */
+html body .section{padding:32px 0;}
+html body .section-alt{background:#fff!important;}
+html body .section-head{margin-bottom:24px;}
+html body .section-head h1,html body .section-head h2{font-size:28px;line-height:36px;font-weight:700;letter-spacing:0;color:var(--pin-ink);}
+html body .section-head p{font-size:16px;line-height:24px;color:var(--pin-muted);}
+
+/* ---------- Hero ---------- */
+html body .hero{padding:24px 0 32px;background:#fff!important;}
+html body .hero__inner{gap:16px;}
+html body .hero__inner>div:first-child{border:0!important;border-radius:var(--pin-r-hero)!important;background:var(--neo-surface-2)!important;box-shadow:none!important;padding:48px 40px;}
+html body .hero h1{font-size:40px;line-height:48px;font-weight:800;letter-spacing:0;color:var(--pin-ink);}
+html body .hero p{font-size:16px;line-height:28px;color:var(--pin-muted);}
+html body .hero__visual{border-radius:var(--pin-r-hero)!important;background:radial-gradient(circle at 50% 42%,#3b3b3b 0%,#1d1d1d 46%,#0c0c0c 100%)!important;overflow:hidden;}
+html body .hero-showcase{background:radial-gradient(circle at 50% 42%,#3b3b3b 0%,#1d1d1d 46%,#0c0c0c 100%)!important;border-radius:var(--pin-r-hero)!important;}
+
+/* ---------- Generic cards (stores, plans, boxes) ---------- */
+html body .card,html body .seller-box,html body .featured-store-card,html body .step{border:0!important;border-radius:var(--pin-r-hero)!important;background:var(--neo-surface-2)!important;box-shadow:none!important;}
+html body .featured-store-card{padding:16px!important;transition:background-color .15s ease,transform .2s cubic-bezier(.2,.8,.2,1);}
+html body .featured-store-card:hover{background:#efefef!important;transform:translateY(-2px);}
+html body .featured-store-card .featured-store-logo{border-radius:24px!important;border:0!important;background:#fff!important;}
+
+/* ---------- Masonry ---------- */
+html body .seller-product-grid,html body .pin-grid{
+  display:block!important;column-width:var(--pin-col);column-gap:var(--pin-gap);}
+html body .seller-product-grid>*,html body .pin-grid>*{
+  display:inline-block;width:100%;margin:0 0 24px;break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;}
+/* separate rules: one unsupported selector (:has) must not invalidate the rest */
+html body .grid.grid-4:has(.pin){display:block!important;column-width:var(--pin-col);column-gap:var(--pin-gap);}
+html body .grid.grid-4:has(.pin)>*{display:inline-block;width:100%;margin:0 0 24px;break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;}
+
+/* ---------- Pin card ---------- */
+.pin{position:relative;display:block;width:100%;}
+.pin__link{display:block;color:inherit;text-decoration:none;border-radius:var(--pin-r-card);}
+.pin__link:focus-visible{outline:0;}
+.pin__link:focus-visible .pin__media{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--pin-focus);}
+.pin__media{position:relative;overflow:hidden;border-radius:var(--pin-r-card);background:var(--pin-fill);aspect-ratio:3/4;transform:translateZ(0);}
+.pin__media.is-settled{aspect-ratio:auto;}
+.pin__media img{display:block;width:100%;height:auto;object-fit:cover;transition:opacity .25s ease;}
+.pin__media::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .15s ease;
+  background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,0) 36%,rgba(0,0,0,0) 64%,rgba(0,0,0,.28) 100%);}
+.pin:hover .pin__media::after,.pin:focus-within .pin__media::after{opacity:1;}
+.pin__fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:200px;aspect-ratio:1/1;color:var(--pin-muted);font-size:14px;line-height:20px;}
+.pin__fallback span:first-child{font-size:32px;line-height:32px;}
+.pin__badges{position:absolute;inset-inline-start:12px;bottom:12px;z-index:1;display:flex;gap:4px;}
+.pin__badges span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:12px;background:rgba(255,255,255,.92);color:var(--pin-ink);font-size:12px;line-height:16px;font-weight:700;letter-spacing:.02em;}
+.pin__body{padding:8px 4px 0;}
+.pin__title{margin:0;font-size:14px;line-height:20px;font-weight:600;color:var(--pin-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pin__store{margin-top:2px;font-size:12px;line-height:16px;color:var(--pin-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pin__price{margin-top:4px;font-size:14px;line-height:20px;font-weight:700;color:var(--pin-ink);}
+.pin__price--contact{font-size:12px;line-height:16px;font-weight:500;color:var(--pin-muted);}
+.pin__save{position:absolute;z-index:2;top:12px;inset-inline-end:12px;height:40px;padding:0 16px;border-radius:var(--pin-r-pill);background:var(--pin-red);color:#fff;font-size:16px;line-height:24px;font-weight:600;opacity:0;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease,background-color .15s ease;}
+.pin__save:hover{background:var(--pin-red-hover);}
+.pin__save.is-saved{background:var(--pin-ink);}
+.pin:hover .pin__save,.pin:focus-within .pin__save,.pin__save.is-saved{opacity:1;transform:none;}
+@media (hover:none){.pin__save{opacity:1;transform:none;height:32px;padding:0 12px;font-size:12px;line-height:16px;top:8px;inset-inline-end:8px;}}
+
+/* ---------- Seller store tiles ---------- */
+html body .ig-tile{border-radius:var(--pin-r-card)!important;overflow:hidden;box-shadow:none!important;}
+html body .ig-tile:hover{transform:none;}
+html body .ig-tile__tag{border-radius:12px;height:24px;padding:0 8px;font-size:12px;line-height:24px;font-weight:700;background:rgba(255,255,255,.92);color:var(--pin-ink);}
+
+/* ---------- Product detail / viewer ---------- */
+html body .product-viewer-ref__main{border-radius:var(--pin-r-hero)!important;overflow:hidden;background:var(--pin-fill)!important;border:0!important;box-shadow:none!important;}
+html body .product-media-thumb{border-radius:var(--pin-r-card)!important;border:0!important;overflow:hidden;box-shadow:none!important;}
+html body .product-media-thumb.is-active{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pin-ink)!important;}
+html body .product-mode-pill,html body .viewer-action{height:48px;padding:0 16px;border-radius:var(--pin-r-pill);background:#fff;color:var(--pin-ink);font-size:16px;font-weight:600;border:0;box-shadow:0 1px 4px rgba(0,0,0,.16);}
+html body .product-mode-pill.is-active{background:var(--pin-ink);color:#fff;}
+html body .viewer-ar-button{height:48px;padding:0 16px;border-radius:var(--pin-r-pill);background:var(--pin-red);color:#fff;font-size:16px;line-height:24px;font-weight:600;border:0;box-shadow:0 2px 8px rgba(230,0,35,.32);}
+html body .viewer-ar-button:hover{background:var(--pin-red-hover);}
+html body .product-scale-badge{border-radius:12px;height:24px;padding:0 8px;font-size:12px;line-height:24px;font-weight:700;background:rgba(255,255,255,.92);color:var(--pin-ink);}
+html body .ar-preparation-status{border-radius:var(--pin-r-card);font-size:14px;line-height:20px;}
+html body .product-lightbox__frame,html body .product-lightbox__image{border-radius:var(--pin-r-card);}
+
+/* ---------- Search / inputs ---------- */
+html body .search-box{border:0!important;border-radius:var(--pin-r-pill)!important;background:var(--pin-fill)!important;min-height:48px;}
+html body .search-box input{background:transparent!important;font-size:16px;line-height:24px;}
+html body .search-box:focus-within{background:#fff!important;border:0!important;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--pin-focus)!important;}
+html body input[type=text],html body input[type=email],html body input[type=tel],html body input[type=search],html body textarea,html body select{border:2px solid var(--pin-line);border-radius:16px;background:#fff;color:var(--pin-ink);font-size:16px;line-height:24px;}
+html body input:focus,html body textarea:focus,html body select:focus{border-color:var(--pin-focus);outline:0;}
+
+/* ---------- Empty state / footer ---------- */
+html body .empty-state,html body .seller-empty-state{border:0!important;border-radius:var(--pin-r-hero)!important;background:var(--neo-surface-2)!important;}
+html body .site-footer{margin-top:48px;padding:48px 0 24px;border-top:1px solid var(--pin-line);background:#fff!important;}
+html body .site-footer a{font-size:14px;line-height:20px;color:var(--pin-ink);}
+html body .site-footer a:hover{text-decoration:underline;}
+html body .site-footer h4{font-size:16px;line-height:24px;font-weight:700;color:var(--pin-ink);}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width:1100px){
+  html body .site-header__inner{flex-wrap:wrap;}
+  html body .nav-links{order:3;width:100%;}
+}
+@media (max-width:800px){
+  :root{--pin-col:156px;--pin-gap:8px;--header-height:64px;}
+  html body .container{width:min(calc(100% - 32px),var(--content-width));}
+  html body .site-header__inner{min-height:64px;padding:8px 0;flex-wrap:wrap;}
+  html body .brand{order:1;}
+  html body .header-actions{order:2;margin-inline-start:auto;}
+  html body .header-search{display:flex!important;order:3;flex:1 0 100%;height:44px;}
+  html body .seller-access-btn{height:40px;}
+  html body .hero__inner>div:first-child{padding:32px 24px;}
+  html body .hero h1{font-size:28px;line-height:36px;}
+  html body .section{padding:24px 0;}
+  html body .section-head h1,html body .section-head h2{font-size:20px;line-height:28px;}
+  html body .seller-product-grid,html body .pin-grid{column-count:2;column-width:auto;column-gap:8px;}
+  html body .seller-product-grid>*,html body .pin-grid>*{margin-bottom:16px;}
+  html body .grid.grid-4:has(.pin){column-count:2;column-width:auto;column-gap:8px;}
+  html body .grid.grid-4:has(.pin)>*{margin-bottom:16px;}
+  .pin__media{border-radius:12px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .pin__save,.pin__media::after,.pin__media img,html body .btn,html body .featured-store-card{transition:none!important;}
+}
