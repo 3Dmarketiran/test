@@ -1,8 +1,50 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T10:02:23.370Z",
-  "version": "6ad9df68",
+  "generatedAt": "2026-12-13T10:08:08.611Z",
+  "version": "124c59b8",
   "products": [
+    {
+      "id": "cmxlo6h7w009zkh1s4vg2kavf",
+      "slug": "میستو-روسو-hniutx",
+      "name": "میستو روسو",
+      "shortDescription": null,
+      "fullDescription": "بيكن ايرلندى، سس گوجه، موزارلا، قارچ, فلفل دلمه، زيتون",
+      "price": 1285000,
+      "isPinned": false,
+      "pinOrder": null,
+      "viewCount": 0,
+      "tags": [],
+      "material": null,
+      "colors": [],
+      "seller": {
+        "id": "cmv6qp1vu000pd21s18z3do45",
+        "slug": "pibo-vem-nu",
+        "storeName": "pibo"
+      },
+      "images": [
+        {
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlo6h7w009zkh1s4vg2kavf/images/b4StbF9igGGjwg8V.webp",
+          "isPrimary": true
+        }
+      ],
+      "models": [
+        {
+          "kind": "GLB",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlo6h7w009zkh1s4vg2kavf/models/JMDSlhCrnrjxkkf0.glb"
+        },
+        {
+          "kind": "USDZ",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlo6h7w009zkh1s4vg2kavf/models/dR_B-Ea2ff9f88Ke.usdz"
+        }
+      ],
+      "dimensions": {
+        "widthM": 0.3,
+        "heightM": 0.02,
+        "depthM": 0.3,
+        "realWorldScale": true
+      },
+      "publishedAt": "2026-12-13T10:03:05.919Z"
+    },
     {
       "id": "cmxlmgqun005nkh1sxy8nys6u",
       "slug": "بوفالو-چیکن-mntnil",
@@ -240,12 +282,12 @@
       "publishedAt": "2026-10-09T04:45:55.758Z"
     },
     {
-      "id": "cmxlo6h7w009zkh1s4vg2kavf",
-      "slug": "میستو-روسو-hniutx",
-      "name": "میستو روسو",
+      "id": "cmxlofwfk00bhkh1swrjyacyr",
+      "slug": "میستو-بیانکو-ziwltv",
+      "name": "میستو بیانکو",
       "shortDescription": null,
-      "fullDescription": "بيكن ايرلندى، سس گوجه، موزارلا، قارچ, فلفل دلمه، زيتون",
-      "price": 1285000,
+      "fullDescription": "بيكن ايرلندی، سس خامه، موزارلا, قارچ, فلفل دلمه، زيتون",
+      "price": 1330000,
       "isPinned": false,
       "pinOrder": null,
       "viewCount": 0,
@@ -259,18 +301,18 @@
       },
       "images": [
         {
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlo6h7w009zkh1s4vg2kavf/images/b4StbF9igGGjwg8V.webp",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlofwfk00bhkh1swrjyacyr/images/cxj5uNpf8CoV2Y1X.webp",
           "isPrimary": true
         }
       ],
       "models": [
         {
           "kind": "GLB",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlo6h7w009zkh1s4vg2kavf/models/JMDSlhCrnrjxkkf0.glb"
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlofwfk00bhkh1swrjyacyr/models/SNNbW6gCNVTuAsb_.glb"
         },
         {
           "kind": "USDZ",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlo6h7w009zkh1s4vg2kavf/models/dR_B-Ea2ff9f88Ke.usdz"
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlofwfk00bhkh1swrjyacyr/models/dIaFjwcImeVcq_iu.usdz"
         }
       ],
       "dimensions": {
@@ -284,15 +326,15 @@
   ],
   "sellers": [
     {
-      "id": "cmur9nu1k0013zmxss9ieedbj",
-      "slug": "فروشگاه-پیکسل-2zkgny",
-      "storeName": "فروشگاه پیکسل",
-      "description": "تست",
-      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmur9nu1k0013zmxss9ieedbj/logo/1TVFtINNUP7D0PDb.jpeg",
-      "themeColor": "#12376d",
-      "contactEmail": "3dmobl@gmail.com",
-      "contactPhone": "09123456789",
-      "address": "تهران ولیعصر",
+      "id": "cmv2io3rl001jer2a2ks8zmlc",
+      "slug": "آرتیکا-گالری-oy4xyc",
+      "storeName": "آرتیکا گالری",
+      "description": "فروش وسايل سفالى، پلى استر و وسايل چوبى با طرح و رنگ دلخواه",
+      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv2io3rl001jer2a2ks8zmlc/logo/qcTmGmujk79r7gu5.png",
+      "themeColor": "#50010c",
+      "contactEmail": "artica@gmail.com",
+      "contactPhone": "09104000735",
+      "address": null,
       "socialLinks": {}
     },
     {
@@ -308,15 +350,15 @@
       "socialLinks": {}
     },
     {
-      "id": "cmv2io3rl001jer2a2ks8zmlc",
-      "slug": "آرتیکا-گالری-oy4xyc",
-      "storeName": "آرتیکا گالری",
-      "description": "فروش وسايل سفالى، پلى استر و وسايل چوبى با طرح و رنگ دلخواه",
-      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv2io3rl001jer2a2ks8zmlc/logo/qcTmGmujk79r7gu5.png",
-      "themeColor": "#50010c",
-      "contactEmail": "artica@gmail.com",
-      "contactPhone": "09104000735",
-      "address": null,
+      "id": "cmur9nu1k0013zmxss9ieedbj",
+      "slug": "فروشگاه-پیکسل-2zkgny",
+      "storeName": "فروشگاه پیکسل",
+      "description": "تست",
+      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmur9nu1k0013zmxss9ieedbj/logo/1TVFtINNUP7D0PDb.jpeg",
+      "themeColor": "#12376d",
+      "contactEmail": "3dmobl@gmail.com",
+      "contactPhone": "09123456789",
+      "address": "تهران ولیعصر",
       "socialLinks": {}
     }
   ],
