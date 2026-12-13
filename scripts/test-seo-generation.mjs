@@ -17,6 +17,9 @@ try {
   for (const script of ["postbuild.mjs", "verify-seo-build.mjs"]) {
     copyFileSync(path.join(projectRoot, "scripts", script), path.join(scripts, script));
   }
+  // postbuild reads blog posts from src/lib/blog.ts to register /blog/* routes.
+  mkdirSync(path.join(tempRoot, "src", "lib"), { recursive: true });
+  copyFileSync(path.join(projectRoot, "src", "lib", "blog.ts"), path.join(tempRoot, "src", "lib", "blog.ts"));
   for (const file of ["CNAME", "3dmarketiran-logo.svg"]) {
     const source = path.join(projectRoot, file);
     if (existsSync(source)) copyFileSync(source, path.join(tempRoot, file));

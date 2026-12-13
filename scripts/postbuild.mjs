@@ -44,7 +44,8 @@ for (const file of ["CNAME", "3dmarketiran-logo.svg"]) {
 
 const brandDescription = "3DMarketIran مارکت سه‌بعدی ایران برای معرفی فروشگاه‌ها و محصولات با مدل 3D تعاملی و واقعیت افزوده (AR) است؛ مشتری محصول را بهتر بررسی می‌کند و مستقیم با فروشنده ارتباط می‌گیرد.";
 // ---- Extra static routes (blog, support, AR guide, legal). Keep titles in sync with src/pages/*.tsx ----
-const blogSource = readFileSync(path.join(root, "src", "lib", "blog.ts"), "utf8");
+const blogSourcePath = path.join(root, "src", "lib", "blog.ts");
+const blogSource = existsSync(blogSourcePath) ? readFileSync(blogSourcePath, "utf8") : "";
 const blogPostsMeta = [...blogSource.matchAll(/slug:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*excerpt:\s*"([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2], excerpt: m[3] }));
 const extraPages = [
   { path: "/blog/", title: "بلاگ 3DMarketIran | آموزش و نکته‌های 3D و AR", description: "مقاله‌های آموزشی درباره‌ی مدل سه‌بعدی، واقعیت افزوده و فروش آنلاین محصول با 3DMarketIran.", heading: "بلاگ", links: blogPostsMeta.map((b) => [b.title, `/blog/${b.slug}/`]) },
@@ -54,7 +55,7 @@ const extraPages = [
   { path: "/terms/", title: "شرایط استفاده | 3DMarketIran", description: "شرایط استفاده از پلتفرم 3DMarketIran برای بازدیدکنندگان و فروشندگان.", heading: "شرایط استفاده", links: [["حریم خصوصی", "/privacy/"]] },
   { path: "/privacy/", title: "حریم خصوصی | 3DMarketIran", description: "نحوه‌ی جمع‌آوری و استفاده از اطلاعات در 3DMarketIran.", heading: "حریم خصوصی", links: [["شرایط استفاده", "/terms/"]] },
   { path: "/cookies/", title: "سیاست کوکی | 3DMarketIran", description: "کوکی‌ها و ذخیره‌سازی محلی که 3DMarketIran استفاده می‌کند.", heading: "سیاست کوکی", links: [["حریم خصوصی", "/privacy/"]] },
-].map((page) => ({
+].filter((page) => page.path !== "/blog/" || blogPostsMeta.length > 0).map((page) => ({
   path: page.path, title: page.title, description: page.description,
   body: simpleFallback(page.heading, page.description, page.links),
   schema: webpageSchema(page.heading, page.path, page.description),
