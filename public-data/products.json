@@ -1,5 +1,56 @@
 [
   {
+    "id": "cmxlhic1p000hkh1sjtanva4l",
+    "slug": "پستو-استیک-duqjtp",
+    "name": "پستو استیک",
+    "shortDescription": null,
+    "fullDescription": "استيک گوساله مرينت شده ,موزارلا،سس پستو،قارچ",
+    "price": 1395000,
+    "isPinned": false,
+    "pinOrder": null,
+    "viewCount": 0,
+    "tags": [],
+    "material": null,
+    "colors": [
+      {
+        "name": "سبز",
+        "value": "#1b6515"
+      },
+      {
+        "name": "ساده",
+        "value": "#f4f8ba"
+      }
+    ],
+    "seller": {
+      "id": "cmv6qp1vu000pd21s18z3do45",
+      "slug": "pibo-vem-nu",
+      "storeName": "pibo"
+    },
+    "images": [
+      {
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlhic1p000hkh1sjtanva4l/images/bBqsBtTQuzl-YnIJ.webp",
+        "isPrimary": true
+      }
+    ],
+    "models": [
+      {
+        "kind": "GLB",
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlhic1p000hkh1sjtanva4l/models/YWRHP9udRdwEBSIt.glb"
+      },
+      {
+        "kind": "USDZ",
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlhic1p000hkh1sjtanva4l/models/8YSP-In9ZfR17WYW.usdz"
+      }
+    ],
+    "dimensions": {
+      "widthM": 0.3,
+      "heightM": 0.02,
+      "depthM": 0.3,
+      "realWorldScale": true
+    },
+    "publishedAt": "2026-12-13T06:58:41.340Z"
+  },
+  {
     "id": "cmv2iz7h3002jer2al6e9ot2b",
     "slug": "کافی-بار-aso4hi",
     "name": "کافی بار",
@@ -101,27 +152,18 @@
     "publishedAt": "2026-10-09T04:45:55.758Z"
   },
   {
-    "id": "cmxlhic1p000hkh1sjtanva4l",
-    "slug": "پستو-استیک-duqjtp",
-    "name": "پستو استیک",
+    "id": "cmxlm5qca004tkh1s423xx76l",
+    "slug": "ترافل-چیکن-gpvutw",
+    "name": "ترافل چیکن",
     "shortDescription": null,
-    "fullDescription": "استيک گوساله مرينت شده ,موزارلا،سس پستو،قارچ",
-    "price": 1395000,
+    "fullDescription": "مرغ مرينت شده،موزارلا،قارچ,سس ترافل، فلفل دلمه، زيتون",
+    "price": 995000,
     "isPinned": false,
     "pinOrder": null,
     "viewCount": 0,
     "tags": [],
     "material": null,
-    "colors": [
-      {
-        "name": "سبز",
-        "value": "#1b6515"
-      },
-      {
-        "name": "ساده",
-        "value": "#f4f8ba"
-      }
-    ],
+    "colors": [],
     "seller": {
       "id": "cmv6qp1vu000pd21s18z3do45",
       "slug": "pibo-vem-nu",
@@ -129,18 +171,18 @@
     },
     "images": [
       {
-        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlhic1p000hkh1sjtanva4l/images/bBqsBtTQuzl-YnIJ.webp",
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlm5qca004tkh1s423xx76l/images/viLz0p2xv5HPUxUQ.webp",
         "isPrimary": true
       }
     ],
     "models": [
       {
         "kind": "GLB",
-        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlhic1p000hkh1sjtanva4l/models/YWRHP9udRdwEBSIt.glb"
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlm5qca004tkh1s423xx76l/models/AJMvz47NHzPMArb1.glb"
       },
       {
         "kind": "USDZ",
-        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlhic1p000hkh1sjtanva4l/models/8YSP-In9ZfR17WYW.usdz"
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlm5qca004tkh1s423xx76l/models/0admoa3qOX8IkpaD.usdz"
       }
     ],
     "dimensions": {
