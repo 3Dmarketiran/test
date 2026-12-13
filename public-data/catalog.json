@@ -1,8 +1,50 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T10:08:08.611Z",
-  "version": "124c59b8",
+  "generatedAt": "2026-12-13T10:13:21.278Z",
+  "version": "c4010e9f",
   "products": [
+    {
+      "id": "cmxlofwfk00bhkh1swrjyacyr",
+      "slug": "میستو-بیانکو-ziwltv",
+      "name": "میستو بیانکو",
+      "shortDescription": null,
+      "fullDescription": "بيكن ايرلندی، سس خامه، موزارلا, قارچ, فلفل دلمه، زيتون",
+      "price": 1330000,
+      "isPinned": false,
+      "pinOrder": null,
+      "viewCount": 0,
+      "tags": [],
+      "material": null,
+      "colors": [],
+      "seller": {
+        "id": "cmv6qp1vu000pd21s18z3do45",
+        "slug": "pibo-vem-nu",
+        "storeName": "pibo"
+      },
+      "images": [
+        {
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlofwfk00bhkh1swrjyacyr/images/cxj5uNpf8CoV2Y1X.webp",
+          "isPrimary": true
+        }
+      ],
+      "models": [
+        {
+          "kind": "GLB",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlofwfk00bhkh1swrjyacyr/models/SNNbW6gCNVTuAsb_.glb"
+        },
+        {
+          "kind": "USDZ",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlofwfk00bhkh1swrjyacyr/models/dIaFjwcImeVcq_iu.usdz"
+        }
+      ],
+      "dimensions": {
+        "widthM": 0.3,
+        "heightM": 0.02,
+        "depthM": 0.3,
+        "realWorldScale": true
+      },
+      "publishedAt": "2026-12-13T10:08:54.828Z"
+    },
     {
       "id": "cmxlo6h7w009zkh1s4vg2kavf",
       "slug": "میستو-روسو-hniutx",
@@ -282,12 +324,12 @@
       "publishedAt": "2026-10-09T04:45:55.758Z"
     },
     {
-      "id": "cmxlofwfk00bhkh1swrjyacyr",
-      "slug": "میستو-بیانکو-ziwltv",
-      "name": "میستو بیانکو",
+      "id": "cmxlongd000cbkh1sl5q28g0c",
+      "slug": "پپرونی-ch9q6d",
+      "name": "پپرونی",
       "shortDescription": null,
-      "fullDescription": "بيكن ايرلندی، سس خامه، موزارلا, قارچ, فلفل دلمه، زيتون",
-      "price": 1330000,
+      "fullDescription": "پپرونی، سس مخصوص پيبو ،موزارلا، ،فلفل هالوپینو",
+      "price": 960000,
       "isPinned": false,
       "pinOrder": null,
       "viewCount": 0,
@@ -301,18 +343,18 @@
       },
       "images": [
         {
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlofwfk00bhkh1swrjyacyr/images/cxj5uNpf8CoV2Y1X.webp",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlongd000cbkh1sl5q28g0c/images/sL4u2v2pSolfYOjr.webp",
           "isPrimary": true
         }
       ],
       "models": [
         {
           "kind": "GLB",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlofwfk00bhkh1swrjyacyr/models/SNNbW6gCNVTuAsb_.glb"
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlongd000cbkh1sl5q28g0c/models/oT1jcuJH7RgkdTBu.glb"
         },
         {
           "kind": "USDZ",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlofwfk00bhkh1swrjyacyr/models/dIaFjwcImeVcq_iu.usdz"
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlongd000cbkh1sl5q28g0c/models/RWzwNZrjYMuzhhsd.usdz"
         }
       ],
       "dimensions": {
