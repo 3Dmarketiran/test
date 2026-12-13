@@ -1,5 +1,47 @@
 [
   {
+    "id": "cmxlmgqun005nkh1sxy8nys6u",
+    "slug": "بوفالو-چیکن-mntnil",
+    "name": "بوفالو چیکن",
+    "shortDescription": null,
+    "fullDescription": "مرغ مرينيت شده، موزارلا، سس بوفالو، فلفل هالوپينو",
+    "price": 930000,
+    "isPinned": false,
+    "pinOrder": null,
+    "viewCount": 0,
+    "tags": [],
+    "material": null,
+    "colors": [],
+    "seller": {
+      "id": "cmv6qp1vu000pd21s18z3do45",
+      "slug": "pibo-vem-nu",
+      "storeName": "pibo"
+    },
+    "images": [
+      {
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlmgqun005nkh1sxy8nys6u/images/7NwPGlCc3SmUyJWc.webp",
+        "isPrimary": true
+      }
+    ],
+    "models": [
+      {
+        "kind": "GLB",
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlmgqun005nkh1sxy8nys6u/models/XJp3CfJm7tw2Ovo9.glb"
+      },
+      {
+        "kind": "USDZ",
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlmgqun005nkh1sxy8nys6u/models/MRhqIz3Atvw9NmI_.usdz"
+      }
+    ],
+    "dimensions": {
+      "widthM": 0.3,
+      "heightM": 0.02,
+      "depthM": 0.3,
+      "realWorldScale": true
+    },
+    "publishedAt": "2026-12-13T09:55:26.175Z"
+  },
+  {
     "id": "cmxlm5qca004tkh1s423xx76l",
     "slug": "ترافل-چیکن-gpvutw",
     "name": "ترافل چیکن",
@@ -194,12 +236,12 @@
     "publishedAt": "2026-10-09T04:45:55.758Z"
   },
   {
-    "id": "cmxlmgqun005nkh1sxy8nys6u",
-    "slug": "بوفالو-چیکن-mntnil",
-    "name": "بوفالو چیکن",
+    "id": "cmxlo6h7w009zkh1s4vg2kavf",
+    "slug": "میستو-روسو-hniutx",
+    "name": "میستو روسو",
     "shortDescription": null,
-    "fullDescription": "مرغ مرينيت شده، موزارلا، سس بوفالو، فلفل هالوپينو",
-    "price": 930000,
+    "fullDescription": "بيكن ايرلندى، سس گوجه، موزارلا، قارچ, فلفل دلمه، زيتون",
+    "price": 1285000,
     "isPinned": false,
     "pinOrder": null,
     "viewCount": 0,
@@ -213,18 +255,18 @@
     },
     "images": [
       {
-        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlmgqun005nkh1sxy8nys6u/images/7NwPGlCc3SmUyJWc.webp",
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlo6h7w009zkh1s4vg2kavf/images/b4StbF9igGGjwg8V.webp",
         "isPrimary": true
       }
     ],
     "models": [
       {
         "kind": "GLB",
-        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlmgqun005nkh1sxy8nys6u/models/XJp3CfJm7tw2Ovo9.glb"
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlo6h7w009zkh1s4vg2kavf/models/JMDSlhCrnrjxkkf0.glb"
       },
       {
         "kind": "USDZ",
-        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlmgqun005nkh1sxy8nys6u/models/MRhqIz3Atvw9NmI_.usdz"
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlo6h7w009zkh1s4vg2kavf/models/dR_B-Ea2ff9f88Ke.usdz"
       }
     ],
     "dimensions": {
