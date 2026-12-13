@@ -1,8 +1,50 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T10:17:25.703Z",
-  "version": "909ac48a",
+  "generatedAt": "2026-12-13T10:20:59.062Z",
+  "version": "7933a0f5",
   "products": [
+    {
+      "id": "cmxlotk4500dbkh1sjg4ccmrb",
+      "slug": "سالامی-cg8uke",
+      "name": "سالامی",
+      "shortDescription": null,
+      "fullDescription": "سالامى، سس مخصوص پيبو، موزارلا، قارچ، فلفل دلمه، زيتون",
+      "price": 1080000,
+      "isPinned": false,
+      "pinOrder": null,
+      "viewCount": 0,
+      "tags": [],
+      "material": null,
+      "colors": [],
+      "seller": {
+        "id": "cmv6qp1vu000pd21s18z3do45",
+        "slug": "pibo-vem-nu",
+        "storeName": "pibo"
+      },
+      "images": [
+        {
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlotk4500dbkh1sjg4ccmrb/images/xfov-ROo5mcW9mdv.webp",
+          "isPrimary": true
+        }
+      ],
+      "models": [
+        {
+          "kind": "GLB",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlotk4500dbkh1sjg4ccmrb/models/2ruwTRow1gQdsmnb.glb"
+        },
+        {
+          "kind": "USDZ",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlotk4500dbkh1sjg4ccmrb/models/X_EnbKEZlDAINnjl.usdz"
+        }
+      ],
+      "dimensions": {
+        "widthM": 0.3,
+        "heightM": 0.02,
+        "depthM": 0.3,
+        "realWorldScale": true
+      },
+      "publishedAt": "2026-12-13T10:18:13.903Z"
+    },
     {
       "id": "cmxlongd000cbkh1sl5q28g0c",
       "slug": "پپرونی-ch9q6d",
@@ -366,12 +408,12 @@
       "publishedAt": "2026-10-09T04:45:55.758Z"
     },
     {
-      "id": "cmxlotk4500dbkh1sjg4ccmrb",
-      "slug": "سالامی-cg8uke",
-      "name": "سالامی",
+      "id": "cmxlozcy500e5kh1sv1wjehtz",
+      "slug": "وجترین-_ybk2y",
+      "name": "وجترین",
       "shortDescription": null,
-      "fullDescription": "سالامى، سس مخصوص پيبو، موزارلا، قارچ، فلفل دلمه، زيتون",
-      "price": 1080000,
+      "fullDescription": "كدو گريل شده, بادمجان گريل شده، سس پستو، موزارلا، قارچ",
+      "price": 900000,
       "isPinned": false,
       "pinOrder": null,
       "viewCount": 0,
@@ -385,18 +427,18 @@
       },
       "images": [
         {
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlotk4500dbkh1sjg4ccmrb/images/xfov-ROo5mcW9mdv.webp",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/images/SqHcqULEl2up11Eb.webp",
           "isPrimary": true
         }
       ],
       "models": [
         {
           "kind": "GLB",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlotk4500dbkh1sjg4ccmrb/models/2ruwTRow1gQdsmnb.glb"
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/K9HuxfxI5aButH2Q.glb"
         },
         {
           "kind": "USDZ",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlotk4500dbkh1sjg4ccmrb/models/X_EnbKEZlDAINnjl.usdz"
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/Bh8eo32sNdvyznju.usdz"
         }
       ],
       "dimensions": {
