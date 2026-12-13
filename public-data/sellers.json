@@ -1,14 +1,14 @@
 [
   {
-    "id": "cmv6qp1vu000pd21s18z3do45",
-    "slug": "pibo-vem-nu",
-    "storeName": "pibo",
-    "description": "رستوران پیبو",
-    "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv6qp1vu000pd21s18z3do45/logo/xQxxWHiOvWRwgUUv.jpeg",
-    "themeColor": "#f26d20",
-    "contactEmail": "pizzapibo@gmail.com",
-    "contactPhone": "",
-    "address": "تبریز، ولیعصر، خیابان فروغی، به سمت فلکه همافر، روبروی مسجد",
+    "id": "cmv2io3rl001jer2a2ks8zmlc",
+    "slug": "آرتیکا-گالری-oy4xyc",
+    "storeName": "آرتیکا گالری",
+    "description": "فروش وسايل سفالى، پلى استر و وسايل چوبى با طرح و رنگ دلخواه",
+    "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv2io3rl001jer2a2ks8zmlc/logo/qcTmGmujk79r7gu5.png",
+    "themeColor": "#50010c",
+    "contactEmail": "artica@gmail.com",
+    "contactPhone": "09104000735",
+    "address": null,
     "socialLinks": {}
   },
   {
@@ -24,15 +24,15 @@
     "socialLinks": {}
   },
   {
-    "id": "cmv2io3rl001jer2a2ks8zmlc",
-    "slug": "آرتیکا-گالری-oy4xyc",
-    "storeName": "آرتیکا گالری",
-    "description": "فروش وسايل سفالى، پلى استر و وسايل چوبى با طرح و رنگ دلخواه",
-    "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv2io3rl001jer2a2ks8zmlc/logo/qcTmGmujk79r7gu5.png",
-    "themeColor": "#50010c",
-    "contactEmail": "artica@gmail.com",
-    "contactPhone": "09104000735",
-    "address": null,
+    "id": "cmv6qp1vu000pd21s18z3do45",
+    "slug": "pibo-vem-nu",
+    "storeName": "pibo",
+    "description": "رستوران پیبو",
+    "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv6qp1vu000pd21s18z3do45/logo/xQxxWHiOvWRwgUUv.jpeg",
+    "themeColor": "#087F83",
+    "contactEmail": "pizzapibo@gmail.com",
+    "contactPhone": "",
+    "address": "تبریز، ولیعصر، خیابان فروغی، به سمت فلکه همافر، روبروی مسجد",
     "socialLinks": {}
   }
 ]
