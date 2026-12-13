@@ -18,6 +18,11 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Plans from "./pages/Plans";
 import NotFound from "./pages/NotFound";
+import { BlogList, BlogPostPage } from "./pages/Blog";
+import Support from "./pages/Support";
+import ArExperience from "./pages/ArExperience";
+import Saved from "./pages/Saved";
+import Legal from "./pages/Legal";
 
 import { DataProvider, useData } from "./lib/data";
 import { applyBranding } from "./lib/theme";
@@ -104,6 +109,15 @@ function BrandedApp() {
             path="contact"
             element={<Contact />}
           />
+
+          <Route path="blog" element={<BlogList />} />
+          <Route path="blog/:slug" element={<BlogPostPage />} />
+          <Route path="support" element={<Support />} />
+          <Route path="ar" element={<ArExperience />} />
+          <Route path="saved" element={<Saved />} />
+          <Route path="terms" element={<Legal />} />
+          <Route path="privacy" element={<Legal />} />
+          <Route path="cookies" element={<Legal />} />
 
           {/* 404 */}
           <Route

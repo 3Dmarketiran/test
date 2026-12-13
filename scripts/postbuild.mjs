@@ -43,7 +43,27 @@ for (const file of ["CNAME", "3dmarketiran-logo.svg"]) {
 }
 
 const brandDescription = "3DMarketIran مارکت سه‌بعدی ایران برای معرفی فروشگاه‌ها و محصولات با مدل 3D تعاملی و واقعیت افزوده (AR) است؛ مشتری محصول را بهتر بررسی می‌کند و مستقیم با فروشنده ارتباط می‌گیرد.";
+// ---- Extra static routes (blog, support, AR guide, legal). Keep titles in sync with src/pages/*.tsx ----
+const blogSource = readFileSync(path.join(root, "src", "lib", "blog.ts"), "utf8");
+const blogPostsMeta = [...blogSource.matchAll(/slug:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*excerpt:\s*"([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2], excerpt: m[3] }));
+const extraPages = [
+  { path: "/blog/", title: "بلاگ 3DMarketIran | آموزش و نکته‌های 3D و AR", description: "مقاله‌های آموزشی درباره‌ی مدل سه‌بعدی، واقعیت افزوده و فروش آنلاین محصول با 3DMarketIran.", heading: "بلاگ", links: blogPostsMeta.map((b) => [b.title, `/blog/${b.slug}/`]) },
+  ...blogPostsMeta.map((b) => ({ path: `/blog/${b.slug}/`, title: `${b.title} | بلاگ 3DMarketIran`, description: b.excerpt, heading: b.title, links: [["بازگشت به بلاگ", "/blog/"]] })),
+  { path: "/support/", title: "پشتیبانی و سوالات متداول | 3DMarketIran", description: "پاسخ سوال‌های رایج درباره‌ی نمایش سه‌بعدی، واقعیت افزوده، فروشندگان و پشتیبانی 3DMarketIran.", heading: "پشتیبانی", links: [["تماس با ما", "/contact/"], ["تجربه AR", "/ar/"]] },
+  { path: "/ar/", title: "تجربه واقعیت افزوده (AR) | 3DMarketIran", description: "راهنمای دیدن محصولات در فضای واقعی با واقعیت افزوده: پیش‌نیازها، مراحل و نکته‌های ردیابی سطح.", heading: "تجربه واقعیت افزوده", links: [["فروشگاه‌ها", "/products/"], ["پشتیبانی", "/support/"]] },
+  { path: "/terms/", title: "شرایط استفاده | 3DMarketIran", description: "شرایط استفاده از پلتفرم 3DMarketIran برای بازدیدکنندگان و فروشندگان.", heading: "شرایط استفاده", links: [["حریم خصوصی", "/privacy/"]] },
+  { path: "/privacy/", title: "حریم خصوصی | 3DMarketIran", description: "نحوه‌ی جمع‌آوری و استفاده از اطلاعات در 3DMarketIran.", heading: "حریم خصوصی", links: [["شرایط استفاده", "/terms/"]] },
+  { path: "/cookies/", title: "سیاست کوکی | 3DMarketIran", description: "کوکی‌ها و ذخیره‌سازی محلی که 3DMarketIran استفاده می‌کند.", heading: "سیاست کوکی", links: [["حریم خصوصی", "/privacy/"]] },
+].map((page) => ({
+  path: page.path, title: page.title, description: page.description,
+  body: simpleFallback(page.heading, page.description, page.links),
+  schema: webpageSchema(page.heading, page.path, page.description),
+}));
+const savedPage = { path: "/saved/", title: "ذخیره‌شده‌ها | 3DMarketIran", description: "محصولاتی که روی این دستگاه ذخیره کرده‌اید.", body: simpleFallback("ذخیره‌شده‌ها", "فهرست محصولات ذخیره‌شده روی همین دستگاه.", [["فروشگاه‌ها", "/products/"]]), schema: null, noIndex: true, canonicalPath: "/products/" };
+
 const staticPages = [
+  ...extraPages,
+  savedPage,
   {
     path: "/",
     title: "مارکت سه‌بعدی ایران | نمایش محصولات با 3D و AR — 3DMarketIran",

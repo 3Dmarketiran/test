@@ -14,6 +14,13 @@ declare global {
           ar?: boolean;
           "ar-modes"?: string;
           "ar-scale"?: string;
+          "ar-placement"?: "floor" | "wall";
+          "xr-environment"?: boolean;
+          "min-camera-orbit"?: string;
+          "max-camera-orbit"?: string;
+          "camera-orbit"?: string;
+          "interaction-prompt"?: string;
+          "touch-action"?: string;
           "ios-src"?: string;
           "camera-controls"?: boolean;
           "auto-rotate"?: boolean;

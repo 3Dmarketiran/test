@@ -17,6 +17,7 @@ function readSaved(): string[] {
 function writeSaved(ids: string[]) {
   try {
     window.localStorage.setItem(SAVED_KEY, JSON.stringify(ids));
+    window.dispatchEvent(new Event("saved-products-changed"));
   } catch {
     /* storage unavailable (private mode) — the toggle still works for this session */
   }

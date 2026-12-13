@@ -1,6 +1,6 @@
 /* 3DMarketIran — final visitor QA layer (architecture-preserving) */
 html:focus-within{scroll-behavior:smooth}
-:focus-visible{outline:3px solid rgba(34,52,143,.34)!important;outline-offset:3px}
+:focus-visible{outline:3px solid rgba(16,59,70,.34)!important;outline-offset:3px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{border-radius:12px}
 .btn,.pill,.chip{min-height:44px}
 .btn-sm{min-height:38px}

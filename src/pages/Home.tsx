@@ -286,6 +286,30 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FEATURE STRIP */}
+      <section className="feature-strip" aria-label="مزایای پلتفرم">
+        <div className="container">
+          <div className="feature-strip__grid">
+            <div className="feature-strip__item">
+              <span className="feature-strip__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>
+              <strong>نمای سه‌بعدی</strong><span>چرخاندن و زوم محصول در مرورگر</span>
+            </div>
+            <div className="feature-strip__item">
+              <span className="feature-strip__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3M16 20h3a1 1 0 0 0 1-1v-3"/><path d="m9 9 3-2 3 2v4l-3 2-3-2V9Z"/></svg></span>
+              <strong>تجربه واقعیت افزوده</strong><span>محصول را در فضای خودتان ببینید</span>
+            </div>
+            <div className="feature-strip__item">
+              <span className="feature-strip__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 12.5V20h14v-7.5"/></svg></span>
+              <strong>بازارچه فروشگاه‌ها</strong><span>ویترین اختصاصی هر فروشنده</span>
+            </div>
+            <div className="feature-strip__item">
+              <span className="feature-strip__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 5 6v5c0 4.5 2.9 8 7 10 4.1-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <strong>فروشندگان معتبر</strong><span>معرفی مستقیم مشتری به فروشنده</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* STORES */}
       <section className="section">
         <div className="container">
@@ -649,6 +673,18 @@ export default function Home() {
               <strong>واقعیت افزوده محصولات</strong>
               <span>آشنایی با مشاهده مدل‌های سازگار در محیط اطراف</span>
             </Link>
+          </div>
+        </div>
+      </section>
+      {/* CTA BANNER */}
+      <section className="cta-banner" aria-label="شروع تجربه سه‌بعدی">
+        <div className="container">
+          <div className="cta-banner__inner">
+            <div>
+              <h2>آینده‌ی خرید را با 3D و AR تجربه کنید</h2>
+              <p>محصولات را از همه زاویه ببینید و پیش از خرید، در فضای خانه‌ی خودتان قرار دهید.</p>
+            </div>
+            <Link to="/products/" className="btn">مشاهده فروشگاه‌ها</Link>
           </div>
         </div>
       </section>

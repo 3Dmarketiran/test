@@ -118,7 +118,6 @@ export default function ProductViewer({ product }: Props) {
   useEffect(() => { track(glb ? "VIEWER_3D_OPEN" : "PRODUCT_DETAIL_VIEW", { productId: product.id, sellerId: product.seller.id }); }, [product.id]);
 
   const dims = product.dimensions;
-  const arScaleAttr = dims?.widthM && dims?.heightM && dims?.depthM ? "fixed" : "auto";
   const selectImage = (url: string, index = images.findIndex((item) => item.url === url)) => { setActiveImage(url); setActiveIndex(Math.max(0, index)); setImageError(false); setImageNaturalSize({ width: 4, height: 3 }); setViewMode("image"); };
   const open3D = () => {
     if (!glb) return;
@@ -203,6 +202,22 @@ export default function ProductViewer({ product }: Props) {
     }
   };
 
+  type OrbitViewer = HTMLElement & { getCameraOrbit?: () => { theta: number; phi: number; radius: number }; cameraOrbit?: string; fieldOfView?: string; jumpCameraToGoal?: () => void };
+  // Orbit radius is clamped by min/max-camera-orbit on the element, so repeated taps cannot zoom through the model.
+  const zoomBy = (factor: number) => {
+    const el = viewerRef.current as OrbitViewer | null;
+    if (!el?.getCameraOrbit) return;
+    const o = el.getCameraOrbit();
+    el.cameraOrbit = `${o.theta}rad ${o.phi}rad ${o.radius * factor}m`;
+  };
+  const resetView = () => {
+    const el = viewerRef.current as OrbitViewer | null;
+    if (!el) return;
+    el.cameraOrbit = "auto auto auto";
+    el.fieldOfView = "auto";
+    el.jumpCameraToGoal?.();
+  };
+
   const previousImage = () => { if (!images.length) return; const next = (activeIndex - 1 + images.length) % images.length; selectImage(images[next].url, next); };
   const nextImage = () => { if (!images.length) return; const next = (activeIndex + 1) % images.length; selectImage(images[next].url, next); };
   const saveImage = async () => {
@@ -221,17 +236,26 @@ export default function ProductViewer({ product }: Props) {
       {glb && <button type="button" className={`product-media-thumb product-media-thumb--tool ${viewMode === "3d" ? "is-active" : ""}`} onClick={open3D} aria-label="نمایش سه‌بعدی"><Icon name="cube" size={27} /><span>3D</span></button>}
       
     </div>
-    {(usdz?.url || glb) && <div className="product-platform-choice" role="group" aria-label="انتخاب روش مشاهده محصول" style={{display:"flex",gap:10,flexWrap:"wrap",marginBottom:12}}>
-      {usdz?.url && <a className="btn btn-outline" href={usdz.url} rel="ar" aria-label="باز کردن مدل در واقعیت افزوده iOS" style={{display:"inline-flex",alignItems:"center",gap:8}}><img src={poster || "/favicon.ico"} alt="" width="22" height="22" style={{objectFit:"cover",borderRadius:5}} /> iOS · مشاهده در AR</a>}
-      {glb && <button type="button" className={`btn ${viewMode === "3d" ? "btn-primary" : "btn-outline"}`} onClick={open3D} aria-label="بارگذاری مدل سه‌بعدی GLB برای Android" style={{display:"inline-flex",alignItems:"center",gap:8}}><Icon name="cube" size={18}/> Android · نمایش 3D</button>}
+    {(usdz?.url || glb) && <div className="product-actions" role="group" aria-label="انتخاب روش مشاهده محصول">
+      {glb && <button type="button" className={`btn ${viewMode === "3d" ? "btn-dark" : "btn-primary"}`} onClick={open3D} aria-label="مشاهده مدل سه‌بعدی"><Icon name="cube" size={20} />مشاهده سه‌بعدی</button>}
+      {isIOSBrowser && usdz?.url
+        ? <a className="btn btn-outline" href={usdz.url} rel="ar" aria-label="مشاهده در واقعیت افزوده (iPhone)"><img src={poster || "/favicon.ico"} alt="" width={24} height={24} /><Icon name="ar" size={20} />مشاهده در AR</a>
+        : glb && <button type="button" className="btn btn-outline" onClick={prepareAR} disabled={arPreparation === "preparing"} aria-label="مشاهده در واقعیت افزوده"><Icon name="ar" size={20} />مشاهده در AR</button>}
     </div>}
     <div className={`product-viewer-ref__main ${viewMode === "image" ? "is-image-mode" : "is-3d-mode"}`} style={{ "--product-image-ratio": `${imageNaturalSize.width} / ${imageNaturalSize.height}` } as React.CSSProperties}>
       {viewMode === "image" && activeImage && !imageError ? <button className="product-main-media" type="button" onClick={() => setLightboxOpen(true)} aria-label="بزرگ‌نمایی تصویر محصول"><img src={activeImage} alt={product.name} loading="eager" decoding="async" fetchPriority="high" onLoad={(event) => { const image = event.currentTarget; if (image.naturalWidth > 0 && image.naturalHeight > 0) setImageNaturalSize({ width: image.naturalWidth, height: image.naturalHeight }); }} onError={() => { const next = images.findIndex((item) => item.url === activeImage); if (images.length > 1 && next >= 0) { const fallbackIndex = next < images.length - 1 ? next + 1 : 0; const fallback = images[fallbackIndex]; setActiveImage(fallback.url); setActiveIndex(fallbackIndex); setImageNaturalSize({ width: 4, height: 3 }); setImageError(false); } else { setImageError(true); } }} /><span className="product-main-media__zoom"><Icon name="zoom" size={18} /></span></button> : null}
       {viewMode === "image" && imageError ? <div className="product-viewer-error"><Icon name="image" size={38} /><strong>تصویر انتخاب‌شده بارگذاری نشد.</strong><button type="button" className="viewer-action" onClick={() => { setImageError(false); if (images.length > 1) nextImage(); }}>تصویر بعدی</button></div> : null}
       {glb ? <div className={`product-main-3d ${viewMode === "3d" ? "is-visible" : "is-preloaded"}`}>
-        <model-viewer ref={viewerRef as React.RefObject<HTMLElement>} src={viewMode === "3d" ? glb.url : undefined} crossorigin="anonymous" ios-src={viewMode === "3d" ? usdz?.url : undefined} alt={product.name} poster={poster} camera-controls auto-rotate loading="lazy" shadow-intensity="1" exposure="1" ar ar-modes="webxr scene-viewer quick-look" reveal="auto" interaction-prompt="none" ar-scale={arScaleAttr} touch-action="pan-y" className="product-model-viewer" onLoad={() => { modelReadyRef.current = true; setStatus("ready"); setArReady(true); }} onError={() => { modelReadyRef.current = false; setStatus("error"); setArReady(false); }}>
+        <model-viewer ref={viewerRef as React.RefObject<HTMLElement>} src={viewMode === "3d" ? glb.url : undefined} crossorigin="anonymous" ios-src={viewMode === "3d" ? usdz?.url : undefined} alt={product.name} poster={poster} camera-controls auto-rotate loading="lazy" shadow-intensity="1" exposure="1" ar ar-modes="webxr scene-viewer quick-look" reveal="auto" interaction-prompt="none" ar-scale="auto" ar-placement="floor" min-camera-orbit="auto auto 40%" max-camera-orbit="auto auto 260%" touch-action="pan-y" className="product-model-viewer" onLoad={() => { modelReadyRef.current = true; setStatus("ready"); setArReady(true); }} onError={() => { modelReadyRef.current = false; setStatus("error"); setArReady(false); }}>
           
         </model-viewer>
+        {viewMode === "3d" && status !== "error" ? (
+          <div className="viewer-zoom" role="group" aria-label="کنترل بزرگ‌نمایی">
+            <button type="button" onClick={() => zoomBy(0.8)} aria-label="بزرگ‌نمایی">+</button>
+            <button type="button" onClick={() => zoomBy(1.25)} aria-label="کوچک‌نمایی">−</button>
+            <button type="button" onClick={resetView} aria-label="بازنشانی نما">↺</button>
+          </div>
+        ) : null}
         {viewMode === "3d" && arPreparation !== "prepared" ? (
           <button type="button" className="viewer-ar-button viewer-ar-button--direct" onClick={prepareAR} disabled={arPreparation === "preparing"} aria-live="polite">
             <Icon name="ar" size={15} />{arPreparation === "preparing" ? "در حال آماده‌سازی…" : arPreparation === "failed" ? "تلاش دوباره برای AR" : "آماده‌سازی AR"}

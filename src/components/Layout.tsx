@@ -7,6 +7,8 @@ import { ADMIN_URL } from "../lib/config";
 const NAV = [
   { to: "/", label: "خانه", end: true },
   { to: "/products/", label: "فروشگاه‌ها" },
+  { to: "/ar/", label: "تجربه AR" },
+  { to: "/blog/", label: "بلاگ" },
   { to: "/plans/", label: "اشتراک فروشندگان" },
   { to: "/about/", label: "درباره ما" },
   { to: "/contact/", label: "تماس با ما" },
@@ -275,6 +277,9 @@ export default function Layout() {
               gap: 8,
             }}
           >
+            <Link to="/saved/" className="icon-btn" aria-label="ذخیره‌شده‌ها">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg>
+            </Link>
             <a
               href={ADMIN_URL}
               className="btn btn-primary btn-sm seller-access-btn"
@@ -402,6 +407,20 @@ function Footer() {
             <Link to="/contact/">
               تماس با ما
             </Link>
+
+            <Link to="/blog/">بلاگ</Link>
+
+            <Link to="/ar/">تجربه AR</Link>
+
+            <Link to="/support/">پشتیبانی</Link>
+
+            <Link to="/saved/">ذخیره‌شده‌ها</Link>
+
+            <Link to="/terms/">شرایط استفاده</Link>
+
+            <Link to="/privacy/">حریم خصوصی</Link>
+
+            <Link to="/cookies/">سیاست کوکی</Link>
 
             <Link to="/plans/">
               پلن‌های فروشندگان

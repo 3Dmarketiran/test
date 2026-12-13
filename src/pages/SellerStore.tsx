@@ -9,11 +9,11 @@ import { track } from "../lib/analytics";
 function readableThemeInk(hex: string | null | undefined) {
   const value = String(hex || "#eef3f8").replace("#", "");
   const full = value.length === 3 ? value.split("").map((c) => c + c).join("") : value;
-  if (!/^[0-9a-fA-F]{6}$/.test(full)) return "#173a63";
+  if (!/^[0-9a-fA-F]{6}$/.test(full)) return "#103B46";
   const rgb = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255);
   const linear = rgb.map((c) => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
   const luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
-  return luminance < 0.38 ? "#ffffff" : "#173a63";
+  return luminance < 0.38 ? "#ffffff" : "#103B46";
 }
 
 function StoreIcon() {
