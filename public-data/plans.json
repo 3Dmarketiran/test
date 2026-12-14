@@ -13,19 +13,6 @@
     "features": {}
   },
   {
-    "id": "final-semi-professional-180",
-    "name": "Semi-Professional · ۶ ماهه",
-    "durationDays": 180,
-    "price": 14700000,
-    "discountPct": 0,
-    "productLimit": 30,
-    "storageLimitMb": 1536,
-    "trafficLimitGb": 150,
-    "categoryId": "plan-cat-semi",
-    "sortOrder": 22,
-    "features": {}
-  },
-  {
     "id": "final-semi-professional-365",
     "name": "Semi-Professional · ۱۲ ماهه",
     "durationDays": 365,
