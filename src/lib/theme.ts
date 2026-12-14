@@ -7,6 +7,27 @@ import type { PlatformSettings } from "../types";
  * public storefront can be customized without changing the
  * application source code.
  */
+
+/* Brand greens for the storefront (dark / main / light). Legacy platform defaults were
+ * indigo/violet/cyan (#3730A3, #7C3AED, #06B6D4), which showed up as blue words on the site. */
+const BRAND_GREEN = { dark: "#0E5A45", main: "#0B7A5A", light: "#21B99A" };
+
+function hueOf(hex: string): number | null {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return null;
+  const n = parseInt(m[1], 16);
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  if (d < 0.08) return null; // greys stay as they are
+  let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h *= 60; return h < 0 ? h + 360 : h;
+}
+/** Blue, indigo and violet (hue 195-300) are replaced by the matching brand green. */
+function greenIfBlue(color: string, fallback: string): string {
+  const h = hueOf(color);
+  return h !== null && h >= 195 && h <= 300 ? fallback : color;
+}
+
 export function applyBranding(
   settings: PlatformSettings | null
 ) {
@@ -14,14 +35,14 @@ export function applyBranding(
 
   const root = document.documentElement;
 
-  const colorPrimary =
-    settings.colorPrimary || "#111827";
+  const colorPrimary = greenIfBlue(
+    settings.colorPrimary || BRAND_GREEN.main, BRAND_GREEN.main);
 
-  const colorSecondary =
-    settings.colorSecondary || "#374151";
+  const colorSecondary = greenIfBlue(
+    settings.colorSecondary || BRAND_GREEN.dark, BRAND_GREEN.dark);
 
-  const colorAccent =
-    settings.colorAccent || colorPrimary;
+  const colorAccent = greenIfBlue(
+    settings.colorAccent || BRAND_GREEN.light, BRAND_GREEN.light);
 
   const colorBackground =
     settings.colorBackground || "#ffffff";

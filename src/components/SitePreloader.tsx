@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import logoSvg from "../assets/3dmarketiran-logo.svg";
+import logoSvg from "../assets/logo-icon-512.png";
 
 const LOGO_SRC = logoSvg;
 

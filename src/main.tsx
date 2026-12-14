@@ -5,6 +5,8 @@ import App from "./App";
 import "./styles/global.css";
 import "./styles/redesign.css";
 import "./styles/theme-teal.css";
+import "./styles/viewer-fullscreen.css";
+import "./styles/home-green.css";
 
 // Preserve compatibility with legacy links that used HashRouter URLs such as /#/products/slug.
 if (typeof window !== "undefined" && window.location.hash.startsWith("#/")) {

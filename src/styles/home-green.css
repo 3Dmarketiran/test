@@ -1,0 +1,27 @@
+/* Home page: words use the green palette (dark green headings, main green accents, light green on dark). */
+.home-page{--home-green-dark:#0E5A45;--home-green:#0B7A5A;--home-green-light:#21B99A;--home-green-muted:#4C6F63;--color-primary:#0B7A5A;--color-secondary:#0E5A45;--color-accent:#21B99A}
+.home-page .hero h1,
+.home-page .section-head h1,
+.home-page .section-head h2,
+.home-page .step strong,
+.home-page .step-card h3,
+.home-page .feature-strip__item{color:var(--home-green-dark)!important}
+.home-page .hero p,
+.home-page .section-head p,
+.home-page .step-card p,
+.home-page .feature-strip__item span,
+.home-page .muted{color:var(--home-green-muted)!important}
+.home-page .feature-strip__icon,
+.home-page .step .num,
+.home-page .step-card__num,
+.home-page .seller-logo-fallback,
+.home-page .blog-card__more,
+.home-page a:not(.btn){--link:var(--home-green)}
+.home-page .section-head a,
+.home-page .seo-topic-link__tag,
+.home-page .seo-topic-link strong{color:var(--home-green)!important}
+.home-page .cta-banner h2,
+.home-page .cta-banner p{color:#fff!important}
+.home-page .hero-showcase__copy strong,
+.home-page .hero-3d-label b{color:#fff!important}
+.home-page .cta-banner .btn{color:var(--home-green-dark)!important}

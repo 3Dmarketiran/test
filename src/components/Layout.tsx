@@ -1,4 +1,4 @@
-import logoSvg from "../assets/3dmarketiran-logo.svg";
+import logoSvg from "../assets/logo-icon-512.png";
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useData } from "../lib/data";

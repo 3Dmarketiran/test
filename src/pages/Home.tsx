@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import logo3d from "../assets/3dmarketiran-logo.svg";
+import logo3d from "../assets/logo-icon-512.png";
 import { Link } from "react-router-dom";
 import { getSellerLogoUrl, sellerInitials, useData } from "../lib/data";
 import { useSeo } from "../lib/seo";
@@ -186,7 +186,7 @@ export default function Home() {
   const featuredSellers = sellers.filter(isDiscoverableSeller).slice(0, 8);
 
   return (
-    <>
+    <div className="home-page">
       {/* HERO */}
       <section className="hero">
         <div className="container hero__inner">
@@ -688,6 +688,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

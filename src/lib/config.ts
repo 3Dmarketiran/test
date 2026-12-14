@@ -15,3 +15,5 @@ export const ADMIN_URL =
 
 export const SUPPORT_PHONE =
   import.meta.env.VITE_SUPPORT_PHONE || "09144142898";
+
+export const PUBLIC_BLOG_API = `${API_URL}/api/public/blog`;
