@@ -29,3 +29,18 @@ model-viewer{--poster-color:transparent;contain:layout paint}
   .fs-close{top:calc(10px + env(safe-area-inset-top,0px))}
   .fs-panel{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Fullscreen viewer must escape transformed/contained ancestors, otherwise position:fixed stays trapped under the page (iOS Safari) */
+[data-fs-ancestor]{transform:none!important;filter:none!important;perspective:none!important;contain:none!important;will-change:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;opacity:1!important;isolation:auto!important;overflow:visible!important;z-index:auto!important;clip-path:none!important}
+html.has-fs-viewer,html.has-fs-viewer body{overflow:hidden!important}
+html.has-fs-viewer .site-header,html.has-fs-viewer header{z-index:1!important}
+
+/* Stores page: search icon centred in the field */
+html body .search-box{display:flex;align-items:center;position:relative}
+html body .search-box>svg:first-child{position:absolute!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;right:16px!important;left:auto!important;margin:0!important;pointer-events:none;flex:none}
+html body .search-box input{height:48px;line-height:24px;padding-block:0}
+
+/* Store page header: text was inheriting a white "ink" colour on a light card */
+html body .seller-profile-card .seller-profile-handle{color:#4C6F63!important;-webkit-text-fill-color:#4C6F63!important;opacity:1!important}
+html body .seller-profile-card .seller-profile-copy h1{color:#0E4D3F!important;-webkit-text-fill-color:#0E4D3F!important;opacity:1!important}
+html body .seller-profile-card .seller-profile-copy p{color:#3F5F54!important;-webkit-text-fill-color:#3F5F54!important;opacity:1!important}

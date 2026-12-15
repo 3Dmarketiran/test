@@ -14,7 +14,7 @@ export default function SitePreloader() {
     let cancelled = false;
     const startedAt = performance.now();
     const minVisibleMs = 420;
-    const maxVisibleMs = 1800;
+    const maxVisibleMs = 900;
 
     const logo = new Image();
     logo.src = LOGO_SRC;
@@ -40,7 +40,7 @@ export default function SitePreloader() {
       }, wait);
     };
 
-    Promise.all([logoReady, pageReady]).then(hide).catch(hide);
+    void pageReady; logoReady.then(hide).catch(hide);
     const fallback = window.setTimeout(hide, maxVisibleMs);
 
     return () => {

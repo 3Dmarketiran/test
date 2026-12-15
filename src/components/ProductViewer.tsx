@@ -343,6 +343,13 @@ export default function ProductViewer({ product }: Props) {
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
   }, [isFullscreen, usingNativeFs]);
   useEffect(() => { if (viewMode !== "3d" && isFullscreen) exitFullscreen(); }, [viewMode]);
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const marked: HTMLElement[] = [];
+    for (let n = mainRef.current?.parentElement ?? null; n && n !== document.documentElement; n = n.parentElement) { n.setAttribute("data-fs-ancestor", ""); marked.push(n); }
+    document.documentElement.classList.add("has-fs-viewer");
+    return () => { marked.forEach((n) => n.removeAttribute("data-fs-ancestor")); document.documentElement.classList.remove("has-fs-viewer"); };
+  }, [isFullscreen]);
 
   // Measure the loaded model so dimension lines match its real bounding box.
   useEffect(() => {
@@ -370,7 +377,13 @@ export default function ProductViewer({ product }: Props) {
           segs.forEach(([a, b], i) => {
             const ln = lineRefs.current[i]; const lb = labelRefs.current[i];
             if (ln) { ln.setAttribute("x1", String(p[a]!.x)); ln.setAttribute("y1", String(p[a]!.y)); ln.setAttribute("x2", String(p[b]!.x)); ln.setAttribute("y2", String(p[b]!.y)); }
-            if (lb) { lb.style.left = `${(p[a]!.x + p[b]!.x) / 2}px`; lb.style.top = `${(p[a]!.y + p[b]!.y) / 2}px`; }
+            if (lb) {
+              const host = lb.parentElement; const w = host?.clientWidth ?? 0; const h = host?.clientHeight ?? 0;
+              const hw = lb.offsetWidth / 2 + 8, hh = lb.offsetHeight / 2 + 8;
+              const cx = (p[a]!.x + p[b]!.x) / 2, cy = (p[a]!.y + p[b]!.y) / 2;
+              lb.style.left = `${w ? Math.min(Math.max(cx, hw), w - hw) : cx}px`;
+              lb.style.top = `${h ? Math.min(Math.max(cy, hh + 56), h - hh - 190) : cy}px`;
+            }
           });
         }
       }
