@@ -13,32 +13,6 @@
     "features": {}
   },
   {
-    "id": "final-semi-professional-180",
-    "name": "Semi-Professional · ۶ ماهه",
-    "durationDays": 180,
-    "price": 14700000,
-    "discountPct": 0,
-    "productLimit": 30,
-    "storageLimitMb": 1536,
-    "trafficLimitGb": 150,
-    "categoryId": "plan-cat-semi",
-    "sortOrder": 22,
-    "features": {}
-  },
-  {
-    "id": "final-semi-professional-365",
-    "name": "Semi-Professional · ۱۲ ماهه",
-    "durationDays": 365,
-    "price": 26200000,
-    "discountPct": 0,
-    "productLimit": 30,
-    "storageLimitMb": 1536,
-    "trafficLimitGb": 150,
-    "categoryId": "plan-cat-semi",
-    "sortOrder": 23,
-    "features": {}
-  },
-  {
     "id": "final-professional-90",
     "name": "Professional · ۳ ماهه",
     "durationDays": 90,
@@ -49,19 +23,6 @@
     "trafficLimitGb": 300,
     "categoryId": "plan-cat-professional",
     "sortOrder": 31,
-    "features": {}
-  },
-  {
-    "id": "final-professional-180",
-    "name": "Professional · ۶ ماهه",
-    "durationDays": 180,
-    "price": 19800000,
-    "discountPct": 0,
-    "productLimit": 100,
-    "storageLimitMb": 5120,
-    "trafficLimitGb": 300,
-    "categoryId": "plan-cat-professional",
-    "sortOrder": 32,
     "features": {}
   },
   {
