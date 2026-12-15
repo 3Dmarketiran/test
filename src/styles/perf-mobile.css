@@ -44,3 +44,16 @@ html body .search-box input{height:48px;line-height:24px;padding-block:0}
 html body .seller-profile-card .seller-profile-handle{color:#4C6F63!important;-webkit-text-fill-color:#4C6F63!important;opacity:1!important}
 html body .seller-profile-card .seller-profile-copy h1{color:#0E4D3F!important;-webkit-text-fill-color:#0E4D3F!important;opacity:1!important}
 html body .seller-profile-card .seller-profile-copy p{color:#3F5F54!important;-webkit-text-fill-color:#3F5F54!important;opacity:1!important}
+
+/* Fullscreen 3D on phones: info panel docked at the very bottom, XYZ gizmo up top, model keeps the free space between */
+@media (max-width:800px){
+  .product-viewer-ref__main.is-fullscreen .product-main-3d model-viewer{height:calc(100% - 176px)!important}
+  .product-viewer-ref__main.is-fullscreen .fs-panel{left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;gap:8px;padding:10px 12px;border-radius:16px}
+  .product-viewer-ref__main.is-fullscreen .fs-panel__title{font-size:13px}
+  .product-viewer-ref__main.is-fullscreen .fs-dims{flex-wrap:nowrap;overflow-x:auto;gap:10px;font-size:12px;white-space:nowrap;scrollbar-width:none}
+  .product-viewer-ref__main.is-fullscreen .fs-dims::-webkit-scrollbar,.product-viewer-ref__main.is-fullscreen .fs-views::-webkit-scrollbar{display:none}
+  .product-viewer-ref__main.is-fullscreen .fs-views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .product-viewer-ref__main.is-fullscreen .fs-chip{flex:none;height:32px}
+  .product-viewer-ref__main.is-fullscreen .fs-gizmo{top:calc(64px + env(safe-area-inset-top,0px))!important;bottom:auto!important;right:12px!important;width:92px;height:92px}
+  .product-viewer-ref__main.is-fullscreen .axis-gizmo{width:92px;height:92px}
+}

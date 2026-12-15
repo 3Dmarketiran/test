@@ -25,3 +25,13 @@
 .home-page .hero-showcase__copy strong,
 .home-page .hero-3d-label b{color:#fff!important}
 .home-page .cta-banner .btn{color:var(--home-green-dark)!important}
+
+.faq-list{display:grid;gap:10px;max-width:860px}
+.faq-item{border:1px solid #d3e4de;border-radius:14px;background:#fff;padding:0 16px}
+.faq-item summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:800;color:#0E4D3F}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";float:left;color:#0B7A5A;font-weight:900}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{margin:0 0 14px;color:#3F5F54;line-height:2}
+.article__related{margin-top:32px;padding-top:18px;border-top:1px solid #d3e4de}
+.article__related a{color:#0B7A5A;font-weight:700}

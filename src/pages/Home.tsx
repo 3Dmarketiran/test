@@ -1,3 +1,4 @@
+import faqItems from "../lib/faq.json";
 import React, { useEffect, useRef } from "react";
 import logo3d from "../assets/logo-icon-512.png";
 import { Link } from "react-router-dom";
@@ -678,6 +679,18 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* FAQ (answers also exist as FAQPage JSON-LD in the pre-rendered HTML) */}
+      <section className="section home-faq" aria-labelledby="home-faq-title">
+        <div className="container">
+          <div className="section-head"><div><h2 id="home-faq-title">پرسش‌های متداول</h2><p>پاسخ کوتاه به رایج‌ترین سؤال‌ها درباره‌ی مارکت سه‌بعدی و AR</p></div></div>
+          <div className="faq-list">
+            {faqItems.map((f) => (
+              <details key={f.q} className="faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA BANNER */}
       <section className="cta-banner" aria-label="شروع تجربه سه‌بعدی">
         <div className="container">

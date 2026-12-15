@@ -30,7 +30,4 @@
 .dim-label{position:absolute;transform:translate(-50%,-50%);padding:3px 10px;border-radius:999px;background:#0f766e;color:#fff;font:700 12px/1.4 inherit;white-space:nowrap;direction:rtl;box-shadow:0 2px 8px rgba(15,118,110,.35)}
 .dim-hotspot{display:block;width:10px;height:10px;padding:0;border:2px solid #fff;border-radius:50%;background:#0f766e;pointer-events:none}
 
-@media(max-width:640px){
-  .fs-panel{right:16px;bottom:136px}
-  .fs-dims{font-size:12px;gap:6px 12px}
-}
+

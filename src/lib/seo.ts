@@ -10,6 +10,7 @@ interface SeoOptions {
   canonicalPath?: string;
   noIndex?: boolean;
   structuredData?: Record<string, unknown> | null;
+  ogType?: "website" | "article";
 }
 
 /** Keep metadata correct during client-side navigation; the postbuild step emits the same metadata in each crawlable HTML route. */
@@ -21,6 +22,7 @@ export function useSeo({
   canonicalPath,
   noIndex = false,
   structuredData,
+  ogType = "website",
 }: SeoOptions) {
   useEffect(() => {
     if (!enabled) return;
@@ -36,7 +38,7 @@ export function useSeo({
     setMeta("robots", noIndex ? "noindex,follow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
     setMeta("og:title", safeTitle, "property");
     setMeta("og:description", safeDescription, "property");
-    setMeta("og:type", "website", "property");
+    setMeta("og:type", ogType, "property");
     setMeta("og:url", canonicalHref, "property");
     setMeta("og:image", image || undefined, "property");
     setMeta("twitter:card", image ? "summary_large_image" : "summary");
@@ -59,7 +61,7 @@ export function useSeo({
           }
       : structuredData;
     setStructuredData(schema);
-  }, [enabled, title, description, image, canonicalPath, noIndex, structuredData]);
+  }, [enabled, title, description, image, canonicalPath, noIndex, structuredData, ogType]);
 }
 
 function setMeta(name: string, content?: string, attr: "name" | "property" = "name") {

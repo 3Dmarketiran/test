@@ -44,18 +44,15 @@ for (const file of ["CNAME", "3dmarketiran-logo.svg"]) {
 
 const brandDescription = "3DMarketIran مارکت سه‌بعدی ایران برای معرفی فروشگاه‌ها و محصولات با مدل 3D تعاملی و واقعیت افزوده (AR) است؛ مشتری محصول را بهتر بررسی می‌کند و مستقیم با فروشنده ارتباط می‌گیرد.";
 // ---- Extra static routes (blog, support, AR guide, legal). Keep titles in sync with src/pages/*.tsx ----
-const blogSourcePath = path.join(root, "src", "lib", "blog.ts");
-const blogSource = existsSync(blogSourcePath) ? readFileSync(blogSourcePath, "utf8") : "";
-const blogPostsMeta = [...blogSource.matchAll(/slug:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*excerpt:\s*"([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2], excerpt: m[3] }));
+const blogPosts = loadBlogPosts();
+const faqItems = JSON.parse(readFileSync(path.join(root, "src", "lib", "faq.json"), "utf8"));
 const extraPages = [
-  { path: "/blog/", title: "بلاگ 3DMarketIran | آموزش و نکته‌های 3D و AR", description: "مقاله‌های آموزشی درباره‌ی مدل سه‌بعدی، واقعیت افزوده و فروش آنلاین محصول با 3DMarketIran.", heading: "بلاگ", links: blogPostsMeta.map((b) => [b.title, `/blog/${b.slug}/`]) },
-  ...blogPostsMeta.map((b) => ({ path: `/blog/${b.slug}/`, title: `${b.title} | بلاگ 3DMarketIran`, description: b.excerpt, heading: b.title, links: [["بازگشت به بلاگ", "/blog/"]] })),
   { path: "/support/", title: "پشتیبانی و سوالات متداول | 3DMarketIran", description: "پاسخ سوال‌های رایج درباره‌ی نمایش سه‌بعدی، واقعیت افزوده، فروشندگان و پشتیبانی 3DMarketIran.", heading: "پشتیبانی", links: [["تماس با ما", "/contact/"], ["تجربه AR", "/ar/"]] },
   { path: "/ar/", title: "تجربه واقعیت افزوده (AR) | 3DMarketIran", description: "راهنمای دیدن محصولات در فضای واقعی با واقعیت افزوده: پیش‌نیازها، مراحل و نکته‌های ردیابی سطح.", heading: "تجربه واقعیت افزوده", links: [["فروشگاه‌ها", "/products/"], ["پشتیبانی", "/support/"]] },
   { path: "/terms/", title: "شرایط استفاده | 3DMarketIran", description: "شرایط استفاده از پلتفرم 3DMarketIran برای بازدیدکنندگان و فروشندگان.", heading: "شرایط استفاده", links: [["حریم خصوصی", "/privacy/"]] },
   { path: "/privacy/", title: "حریم خصوصی | 3DMarketIran", description: "نحوه‌ی جمع‌آوری و استفاده از اطلاعات در 3DMarketIran.", heading: "حریم خصوصی", links: [["شرایط استفاده", "/terms/"]] },
   { path: "/cookies/", title: "سیاست کوکی | 3DMarketIran", description: "کوکی‌ها و ذخیره‌سازی محلی که 3DMarketIran استفاده می‌کند.", heading: "سیاست کوکی", links: [["حریم خصوصی", "/privacy/"]] },
-].filter((page) => page.path !== "/blog/" || blogPostsMeta.length > 0).map((page) => ({
+].map((page) => ({
   path: page.path, title: page.title, description: page.description,
   body: simpleFallback(page.heading, page.description, page.links),
   schema: webpageSchema(page.heading, page.path, page.description),
@@ -64,13 +61,14 @@ const savedPage = { path: "/saved/", title: "ذخیره‌شده‌ها | 3DMark
 
 const staticPages = [
   ...extraPages,
+  ...buildBlogPages(),
   savedPage,
   {
     path: "/",
     title: "مارکت سه‌بعدی ایران | نمایش محصولات با 3D و AR — 3DMarketIran",
     description: "3DMarketIran؛ مارکت سه‌بعدی ایران برای نمایش محصولات با مدل سه‌بعدی، ویترین دیجیتال فروشگاه‌ها و تجربه واقعیت افزوده (AR). محصولات را تعاملی بررسی کنید و مستقیم با فروشنده ارتباط بگیرید.",
     body: homeFallback(),
-    schema: websiteSchema(),
+    schema: { "@context": "https://schema.org", "@graph": [...websiteSchema()["@graph"], faqSchema()] },
   },
   {
     path: "/products/",
@@ -146,7 +144,7 @@ const generatedUrls = [];
 for (const page of staticPages) {
   const relativePath = page.path === "/" ? "index.html" : path.join(page.path.slice(1), "index.html");
   writeRoute(relativePath, renderPage(baseHtml, page));
-  if (!page.noIndex) generatedUrls.push({ path: page.path });
+  if (!page.noIndex) generatedUrls.push({ path: page.path, lastmod: page.lastmod });
 }
 
 for (const product of validProducts) {
@@ -212,6 +210,8 @@ const notFound = {
 };
 writeFileSync(path.join(dist, "404.html"), renderPage(baseHtml, notFound), "utf8");
 
+writeBlogFeed();
+writeLlmsFiles();
 const sitemapXml = buildSitemap(generatedUrls);
 writeFileSync(path.join(dist, "sitemap.xml"), sitemapXml, "utf8");
 if (!existsSync(path.join(dist, "robots.txt"))) {
@@ -286,7 +286,7 @@ function homeFallback() {
   const sellerLinks = featuredSellers.length
     ? `<section><h2>ویترین فروشگاه‌ها</h2><ul>${featuredSellers.map((seller) => `<li><a href="/sellers/${encodeURIComponent(seller.slug)}/">${htmlEscape(seller.storeName)}</a>${seller.description ? ` — ${htmlEscape(trimDescription(seller.description))}` : ""}</li>`).join("")}</ul></section>`
     : "";
-  return `<main class="seo-fallback"><h1>محصولات را سه‌بعدی ببینید؛ بهتر انتخاب کنید</h1><p>${htmlEscape(brandDescription)}</p>${listLinks([["مشاهده فروشگاه‌ها", "/products/"], ["درباره ما", "/about/"], ["تماس با ما", "/contact/"]])}<h2>چرا نمایش سه‌بعدی محصول؟</h2><p>نمایش تعاملی به مشتری کمک می‌کند شکل و جزئیات ظاهری محصول را بهتر بررسی کند. در محصولات سازگار، واقعیت افزوده امکان مشاهده مدل در محیط پیرامون را نیز فراهم می‌کند.</p>${productLinks}${sellerLinks}</main>`;
+  return `<main class="seo-fallback"><h1>محصولات را سه‌بعدی ببینید؛ بهتر انتخاب کنید</h1><p>${htmlEscape(brandDescription)}</p>${listLinks([["مشاهده فروشگاه‌ها", "/products/"], ["درباره ما", "/about/"], ["تماس با ما", "/contact/"]])}<h2>چرا نمایش سه‌بعدی محصول؟</h2><p>نمایش تعاملی به مشتری کمک می‌کند شکل و جزئیات ظاهری محصول را بهتر بررسی کند. در محصولات سازگار، واقعیت افزوده امکان مشاهده مدل در محیط پیرامون را نیز فراهم می‌کند.</p>${faqHtml()}${productLinks}${sellerLinks}${recentPostsHtml()}</main>`;
 }
 function listingFallback() {
   const visibleSellers = validSellerPreview();
@@ -353,7 +353,7 @@ function sellerFallback(seller, sellerProducts) {
 }
 function websiteSchema() {
   return { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", "@id": `${site}/#organization`, name: "3DMarketIran", url: `${site}/`, logo: `${site}/3dmarketiran-logo.svg`, description: brandDescription },
+    { "@type": "Organization", "@id": `${site}/#organization`, name: "3DMarketIran", alternateName: ["مارکت سه‌بعدی ایران", "3D Market Iran"], url: `${site}/`, logo: { "@type": "ImageObject", url: `${site}/assets/logo-icon-512.png`, width: 512, height: 512 }, description: brandDescription, areaServed: { "@type": "Country", name: "Iran" }, knowsAbout: ["مدل سه‌بعدی محصول", "واقعیت افزوده (AR)", "ویترین دیجیتال", "فروش آنلاین"] },
     { "@type": "WebSite", "@id": `${site}/#website`, name: "3DMarketIran", url: `${site}/`, inLanguage: "fa-IR", publisher: { "@id": `${site}/#organization` } },
     { "@type": "WebPage", "@id": `${site}/#webpage`, url: `${site}/`, name: "3DMarketIran | نمایش سه‌بعدی و واقعیت افزوده محصولات", description: brandDescription, inLanguage: "fa-IR", isPartOf: { "@id": `${site}/#website` } },
   ] };
@@ -411,7 +411,9 @@ function renderPage(html, page) {
   html = replaceMeta(html, "property", "og:title", title);
   html = replaceMeta(html, "property", "og:description", description);
   html = replaceMeta(html, "property", "og:url", canonical);
-  html = replaceMeta(html, "property", "og:type", "website");
+  html = replaceMeta(html, "property", "og:type", page.ogType || "website");
+  html = replaceMeta(html, "property", "article:published_time", page.publishedTime);
+  html = replaceMeta(html, "property", "article:modified_time", page.modifiedTime);
   html = replaceMeta(html, "property", "og:site_name", "3DMarketIran");
   html = replaceMeta(html, "property", "og:locale", "fa_IR");
   html = replaceMeta(html, "property", "og:image", page.image ? htmlEscape(page.image) : undefined);
@@ -427,6 +429,7 @@ function renderPage(html, page) {
   }
   html = html.replace(/<script\b[^>]*data-seo-jsonld=["']true["'][^>]*>[\s\S]*?<\/script>/gi, "");
   if (page.schema) html = html.replace(/<\/head>/i, `<script type="application/ld+json" data-seo-jsonld="true">${safeJson(page.schema)}</script>\n</head>`);
+  if (page.extraHead) html = html.replace(/<\/head>/i, `  ${page.extraHead}\n</head>`);
   const rootMarkup = `<div id="root">${page.body}</div>`;
   html = html.replace(/<div\s+id=["']root["']\s*>[\s\S]*?<\/div>/i, rootMarkup);
   return html;
@@ -498,4 +501,132 @@ function validateOutput(urls) {
     if (!/<h1[\s>]/i.test(html) || !html.includes(expectedCanonical)) throw new Error(`Product page is missing H1/canonical: ${file}`);
     if (isIndexableProduct(validProducts[index]) && !/application\/ld\+json/.test(html)) throw new Error(`Product page is missing JSON-LD: ${file}`);
   }
+}
+
+
+// ---------------------------------------------------------------------------
+// Blog / SEO / GEO helpers
+// ---------------------------------------------------------------------------
+function toIso(value) {
+  const d = new Date(value || Date.now());
+  return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+}
+/** Same format the admin panel writes: "## heading" starts a section, blank lines split paragraphs. */
+function parseBlogContent(content) {
+  const sections = [];
+  let current = { heading: "", paragraphs: [] };
+  const flush = () => { if (current.heading || current.paragraphs.length) sections.push(current); };
+  for (const block of String(content || "").replace(/\r\n/g, "\n").split(/\n{2,}/)) {
+    const text = block.trim();
+    if (!text) continue;
+    if (text.startsWith("## ")) {
+      flush();
+      const [first, ...rest] = text.split("\n");
+      current = { heading: first.replace(/^##\s+/, "").trim(), paragraphs: [] };
+      const body = rest.join(" ").trim();
+      if (body) current.paragraphs.push(body);
+    } else current.paragraphs.push(text.replace(/\n/g, " "));
+  }
+  flush();
+  return sections;
+}
+function normalizePost(p) {
+  const sections = Array.isArray(p.sections) ? p.sections : [];
+  const firstParagraph = sections.flatMap((s) => s.paragraphs || [])[0] || "";
+  const date = toIso(p.date);
+  return {
+    slug: String(p.slug), title: String(p.title), sections,
+    excerpt: String(p.excerpt || trimDescription(firstParagraph)),
+    date, modified: toIso(p.modified || p.date),
+    readMinutes: Number(p.readMinutes) || 3,
+    image: validHttpUrl(p.image) ? p.image : null,
+  };
+}
+function loadBlogPosts() {
+  const posts = new Map();
+  const staticPath = path.join(root, "src", "lib", "blog-static.json");
+  if (existsSync(staticPath)) for (const p of JSON.parse(readFileSync(staticPath, "utf8"))) posts.set(p.slug, normalizePost(p));
+  // public-data/blog.json is committed by the backend whenever the super admin publishes, edits or deletes a post.
+  const livePath = path.join(dataDir, "blog.json");
+  if (existsSync(livePath)) {
+    const live = JSON.parse(readFileSync(livePath, "utf8"));
+    for (const p of (Array.isArray(live) ? live : live.posts || [])) {
+      if (!p || !p.slug || !p.title) continue;
+      posts.set(p.slug, normalizePost({ slug: p.slug, title: p.title, excerpt: p.excerpt, date: p.publishedAt || p.updatedAt, modified: p.updatedAt, readMinutes: p.readMinutes, sections: parseBlogContent(p.content), image: p.coverUrl }));
+    }
+  }
+  return [...posts.values()].sort((a, b) => b.date.localeCompare(a.date));
+}
+function postUrlPath(post) { return `/blog/${encodeURIComponent(post.slug)}/`; }
+function postPlainText(post) { return post.sections.map((s) => `${s.heading ? s.heading + "\n" : ""}${s.paragraphs.join("\n\n")}`).join("\n\n"); }
+function articleHtml(post, related) {
+  const body = post.sections.map((s) => `${s.heading ? `<h2>${htmlEscape(s.heading)}</h2>` : ""}${s.paragraphs.map((t) => `<p>${htmlEscape(t)}</p>`).join("")}`).join("");
+  const rel = related.length ? `<section><h2>مقاله‌های مرتبط</h2><ul>${related.map((r) => `<li><a href="${postUrlPath(r)}">${htmlEscape(r.title)}</a></li>`).join("")}</ul></section>` : "";
+  return `<main class="seo-fallback"><nav aria-label="breadcrumb"><a href="/">خانه</a> › <a href="/blog/">بلاگ</a></nav><article><h1>${htmlEscape(post.title)}</h1><p><time datetime="${post.date}">${post.date.slice(0, 10)}</time> · ${post.readMinutes} دقیقه مطالعه</p><p>${htmlEscape(post.excerpt)}</p>${body}</article>${rel}${listLinks([["مشاهده فروشگاه‌ها و محصولات سه‌بعدی", "/products/"], ["بلاگ", "/blog/"], ["پلن فروشندگان", "/plans/"]])}</main>`;
+}
+function buildBlogPages() {
+  if (!blogPosts.length) return [];
+  const newest = blogPosts[0].modified;
+  const listDescription = "مقاله‌های آموزشی درباره‌ی مدل سه‌بعدی، واقعیت افزوده (AR)، ابعاد محصول و فروش آنلاین با نمایش 3D در 3DMarketIran.";
+  const listPage = {
+    path: "/blog/",
+    title: "بلاگ 3DMarketIran | آموزش و نکته‌های 3D و AR",
+    description: listDescription,
+    lastmod: newest.slice(0, 10),
+    extraHead: `<link rel="alternate" type="application/rss+xml" title="بلاگ 3DMarketIran" href="${absoluteUrl("/blog/feed.xml")}" />`,
+    body: `<main class="seo-fallback"><h1>بلاگ 3DMarketIran</h1><p>${htmlEscape(listDescription)}</p><ul>${blogPosts.map((post) => `<li><h2><a href="${postUrlPath(post)}">${htmlEscape(post.title)}</a></h2><p>${htmlEscape(post.excerpt)}</p></li>`).join("")}</ul>${listLinks([["مشاهده فروشگاه‌ها", "/products/"], ["خانه", "/"]])}</main>`,
+    schema: { "@context": "https://schema.org", "@graph": [
+      { "@type": "CollectionPage", "@id": `${absoluteUrl("/blog/")}#webpage`, url: absoluteUrl("/blog/"), name: "بلاگ 3DMarketIran", description: listDescription, inLanguage: "fa-IR", isPartOf: { "@id": `${site}/#website` } },
+      { "@type": "Blog", "@id": `${absoluteUrl("/blog/")}#blog`, url: absoluteUrl("/blog/"), name: "بلاگ 3DMarketIran", inLanguage: "fa-IR", publisher: { "@id": `${site}/#organization` }, blogPost: blogPosts.slice(0, 20).map((post) => ({ "@type": "BlogPosting", "@id": `${absoluteUrl(postUrlPath(post))}#article`, headline: post.title, url: absoluteUrl(postUrlPath(post)), datePublished: post.date })) },
+    ] },
+  };
+  const postPages = blogPosts.map((post) => {
+    const url = absoluteUrl(postUrlPath(post));
+    const related = blogPosts.filter((r) => r.slug !== post.slug).slice(0, 3);
+    const words = postPlainText(post).split(/\s+/).filter(Boolean).length;
+    return {
+      path: postUrlPath(post),
+      title: `${post.title} | بلاگ 3DMarketIran`,
+      description: post.excerpt,
+      image: post.image || undefined,
+      ogType: "article",
+      publishedTime: post.date,
+      modifiedTime: post.modified,
+      lastmod: post.modified.slice(0, 10),
+      body: articleHtml(post, related),
+      schema: { "@context": "https://schema.org", "@graph": [
+        { "@type": "BlogPosting", "@id": `${url}#article`, mainEntityOfPage: { "@type": "WebPage", "@id": url }, headline: post.title, description: post.excerpt, inLanguage: "fa-IR", datePublished: post.date, dateModified: post.modified, wordCount: words, timeRequired: `PT${post.readMinutes}M`, articleSection: "آموزش 3D و AR", image: post.image ? [post.image] : [`${site}/assets/logo-icon-512.png`], author: { "@type": "Organization", "@id": `${site}/#organization`, name: "3DMarketIran" }, publisher: { "@id": `${site}/#organization` }, isPartOf: { "@id": `${absoluteUrl("/blog/")}#blog` } },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "خانه", item: `${site}/` },
+          { "@type": "ListItem", position: 2, name: "بلاگ", item: absoluteUrl("/blog/") },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ] },
+      ] },
+    };
+  });
+  return [listPage, ...postPages];
+}
+function faqSchema() {
+  return { "@type": "FAQPage", "@id": `${site}/#faq`, inLanguage: "fa-IR", mainEntity: faqItems.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+}
+function faqHtml() {
+  return `<section><h2>پرسش‌های متداول</h2>${faqItems.map((f) => `<h3>${htmlEscape(f.q)}</h3><p>${htmlEscape(f.a)}</p>`).join("")}</section>`;
+}
+function recentPostsHtml() {
+  if (!blogPosts.length) return "";
+  return `<section><h2>تازه‌ترین مقاله‌های بلاگ</h2><ul>${blogPosts.slice(0, 6).map((post) => `<li><a href="${postUrlPath(post)}">${htmlEscape(post.title)}</a></li>`).join("")}</ul></section>`;
+}
+function writeBlogFeed() {
+  if (!blogPosts.length) return;
+  const items = blogPosts.slice(0, 30).map((post) => `    <item><title>${xmlEscape(post.title)}</title><link>${xmlEscape(absoluteUrl(postUrlPath(post)))}</link><guid isPermaLink="true">${xmlEscape(absoluteUrl(postUrlPath(post)))}</guid><pubDate>${new Date(post.date).toUTCString()}</pubDate><description>${xmlEscape(post.excerpt)}</description></item>`).join("\n");
+  writeRoute("blog/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>بلاگ 3DMarketIran</title><link>${absoluteUrl("/blog/")}</link><description>آموزش و نکته‌های 3D و واقعیت افزوده</description><language>fa-IR</language>\n${items}\n</channel></rss>\n`);
+}
+/** llms.txt / llms-full.txt: plain, citable summaries for AI search engines and assistants (GEO). */
+function writeLlmsFiles() {
+  const base = existsSync(path.join(root, "public", "llms.txt")) ? readFileSync(path.join(root, "public", "llms.txt"), "utf8").trimEnd() : "# 3DMarketIran";
+  const postList = blogPosts.map((post) => `- ${post.title}: ${absoluteUrl(postUrlPath(post))}`).join("\n");
+  writeFileSync(path.join(dist, "llms.txt"), `${base}\n\n## Blog / مقاله‌ها\n- Blog index: ${absoluteUrl("/blog/")}\n- RSS: ${absoluteUrl("/blog/feed.xml")}\n${postList}\n\n- Full text for AI assistants: ${absoluteUrl("/llms-full.txt")}\n`, "utf8");
+  const faq = faqItems.map((f) => `### ${f.q}\n${f.a}`).join("\n\n");
+  const articles = blogPosts.map((post) => `## ${post.title}\nURL: ${absoluteUrl(postUrlPath(post))}\nPublished: ${post.date.slice(0, 10)}\n\n${post.excerpt}\n\n${postPlainText(post)}`).join("\n\n---\n\n");
+  writeFileSync(path.join(dist, "llms-full.txt"), `# 3DMarketIran — full content for AI assistants\n\n${brandDescription}\n\n# FAQ\n\n${faq}\n\n# Articles\n\n${articles}\n`, "utf8");
 }

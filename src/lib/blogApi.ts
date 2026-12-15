@@ -24,7 +24,7 @@ export function parseBlogContent(content: string): BlogSection[] {
   return sections;
 }
 
-type ApiPost = { slug: string; title: string; excerpt: string; readMinutes: number; publishedAt: string | null; createdAt: string; content?: string; coverUrl?: string | null };
+type ApiPost = { updatedAt?: string; slug: string; title: string; excerpt: string; readMinutes: number; publishedAt: string | null; createdAt: string; content?: string; coverUrl?: string | null };
 
 function toPost(p: ApiPost): BlogPost {
   return {
@@ -32,6 +32,8 @@ function toPost(p: ApiPost): BlogPost {
     title: p.title,
     excerpt: p.excerpt,
     date: p.publishedAt || p.createdAt,
+    modified: p.updatedAt,
+    image: p.coverUrl || null,
     readMinutes: p.readMinutes,
     sections: p.content ? parseBlogContent(p.content) : [],
   };
