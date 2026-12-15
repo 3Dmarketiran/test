@@ -1,8 +1,50 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T10:20:59.062Z",
-  "version": "7933a0f5",
+  "generatedAt": "2026-12-15T23:33:21.606Z",
+  "version": "7b6b3311",
   "products": [
+    {
+      "id": "cmxlozcy500e5kh1sv1wjehtz",
+      "slug": "وجترین-_ybk2y",
+      "name": "وجترین",
+      "shortDescription": null,
+      "fullDescription": "كدو گريل شده, بادمجان گريل شده، سس پستو، موزارلا، قارچ",
+      "price": 900000,
+      "isPinned": false,
+      "pinOrder": null,
+      "viewCount": 0,
+      "tags": [],
+      "material": null,
+      "colors": [],
+      "seller": {
+        "id": "cmv6qp1vu000pd21s18z3do45",
+        "slug": "pibo-vem-nu",
+        "storeName": "pibo"
+      },
+      "images": [
+        {
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/images/SqHcqULEl2up11Eb.webp",
+          "isPrimary": true
+        }
+      ],
+      "models": [
+        {
+          "kind": "GLB",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/K9HuxfxI5aButH2Q.glb"
+        },
+        {
+          "kind": "USDZ",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/Bh8eo32sNdvyznju.usdz"
+        }
+      ],
+      "dimensions": {
+        "widthM": 0.3,
+        "heightM": 0.02,
+        "depthM": 0.3,
+        "realWorldScale": true
+      },
+      "publishedAt": "2026-12-13T10:21:44.164Z"
+    },
     {
       "id": "cmxlotk4500dbkh1sjg4ccmrb",
       "slug": "سالامی-cg8uke",
@@ -369,7 +411,7 @@
       "price": 125000000,
       "isPinned": true,
       "pinOrder": 1,
-      "viewCount": 87,
+      "viewCount": 93,
       "tags": [],
       "material": "choob va parche",
       "colors": [
@@ -406,63 +448,9 @@
         "realWorldScale": true
       },
       "publishedAt": "2026-10-09T04:45:55.758Z"
-    },
-    {
-      "id": "cmxlozcy500e5kh1sv1wjehtz",
-      "slug": "وجترین-_ybk2y",
-      "name": "وجترین",
-      "shortDescription": null,
-      "fullDescription": "كدو گريل شده, بادمجان گريل شده، سس پستو، موزارلا، قارچ",
-      "price": 900000,
-      "isPinned": false,
-      "pinOrder": null,
-      "viewCount": 0,
-      "tags": [],
-      "material": null,
-      "colors": [],
-      "seller": {
-        "id": "cmv6qp1vu000pd21s18z3do45",
-        "slug": "pibo-vem-nu",
-        "storeName": "pibo"
-      },
-      "images": [
-        {
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/images/SqHcqULEl2up11Eb.webp",
-          "isPrimary": true
-        }
-      ],
-      "models": [
-        {
-          "kind": "GLB",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/K9HuxfxI5aButH2Q.glb"
-        },
-        {
-          "kind": "USDZ",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/Bh8eo32sNdvyznju.usdz"
-        }
-      ],
-      "dimensions": {
-        "widthM": 0.3,
-        "heightM": 0.02,
-        "depthM": 0.3,
-        "realWorldScale": true
-      },
-      "publishedAt": null
     }
   ],
   "sellers": [
-    {
-      "id": "cmv2io3rl001jer2a2ks8zmlc",
-      "slug": "آرتیکا-گالری-oy4xyc",
-      "storeName": "آرتیکا گالری",
-      "description": "فروش وسايل سفالى، پلى استر و وسايل چوبى با طرح و رنگ دلخواه",
-      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv2io3rl001jer2a2ks8zmlc/logo/qcTmGmujk79r7gu5.png",
-      "themeColor": "#50010c",
-      "contactEmail": "artica@gmail.com",
-      "contactPhone": "09104000735",
-      "address": null,
-      "socialLinks": {}
-    },
     {
       "id": "cmur9nu1k0013zmxss9ieedbj",
       "slug": "فروشگاه-پیکسل-2zkgny",
@@ -473,6 +461,18 @@
       "contactEmail": "3dmobl@gmail.com",
       "contactPhone": "09123456789",
       "address": "تهران ولیعصر",
+      "socialLinks": {}
+    },
+    {
+      "id": "cmv2io3rl001jer2a2ks8zmlc",
+      "slug": "آرتیکا-گالری-oy4xyc",
+      "storeName": "آرتیکا گالری",
+      "description": "فروش وسايل سفالى، پلى استر و وسايل چوبى با طرح و رنگ دلخواه",
+      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv2io3rl001jer2a2ks8zmlc/logo/qcTmGmujk79r7gu5.png",
+      "themeColor": "#50010c",
+      "contactEmail": "artica@gmail.com",
+      "contactPhone": "09104000735",
+      "address": null,
       "socialLinks": {}
     },
     {
@@ -517,32 +517,6 @@
       "features": {}
     },
     {
-      "id": "final-semi-professional-180",
-      "name": "Semi-Professional · ۶ ماهه",
-      "durationDays": 180,
-      "price": 14700000,
-      "discountPct": 0,
-      "productLimit": 30,
-      "storageLimitMb": 1536,
-      "trafficLimitGb": 150,
-      "categoryId": "plan-cat-semi",
-      "sortOrder": 22,
-      "features": {}
-    },
-    {
-      "id": "final-semi-professional-365",
-      "name": "Semi-Professional · ۱۲ ماهه",
-      "durationDays": 365,
-      "price": 26200000,
-      "discountPct": 0,
-      "productLimit": 30,
-      "storageLimitMb": 1536,
-      "trafficLimitGb": 150,
-      "categoryId": "plan-cat-semi",
-      "sortOrder": 23,
-      "features": {}
-    },
-    {
       "id": "final-professional-90",
       "name": "Professional · ۳ ماهه",
       "durationDays": 90,
@@ -553,19 +527,6 @@
       "trafficLimitGb": 300,
       "categoryId": "plan-cat-professional",
       "sortOrder": 31,
-      "features": {}
-    },
-    {
-      "id": "final-professional-180",
-      "name": "Professional · ۶ ماهه",
-      "durationDays": 180,
-      "price": 19800000,
-      "discountPct": 0,
-      "productLimit": 100,
-      "storageLimitMb": 5120,
-      "trafficLimitGb": 300,
-      "categoryId": "plan-cat-professional",
-      "sortOrder": 32,
       "features": {}
     },
     {
@@ -582,22 +543,5 @@
       "features": {}
     }
   ],
-  "planCategories": [
-    {
-      "id": "plan-cat-semi",
-      "name": "نیمه‌حرفه‌ای",
-      "slug": "semi-professional",
-      "description": "پلن نیمه‌حرفه‌ای فروشندگان",
-      "sortOrder": 1,
-      "isActive": true
-    },
-    {
-      "id": "plan-cat-professional",
-      "name": "حرفه‌ای",
-      "slug": "professional",
-      "description": "پلن حرفه‌ای فروشندگان",
-      "sortOrder": 2,
-      "isActive": true
-    }
-  ]
+  "planCategories": []
 }
