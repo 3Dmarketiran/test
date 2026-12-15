@@ -24,6 +24,13 @@ function Icon({ name, size = 20 }: { name: "cube" | "ar" | "zoom" | "close" | "d
 }
 
 
+let modelViewerPromise: Promise<unknown> | null = null;
+/** model-viewer (three.js) is ~1 MB: only fetch it when a 3D view is actually opened. */
+function loadModelViewer() {
+  if (!modelViewerPromise) modelViewerPromise = import("@google/model-viewer").catch((err) => { modelViewerPromise = null; throw err; });
+  return modelViewerPromise;
+}
+
 const nf = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const cmLabel = (meters: number) => `${nf.format(Math.round(meters * 1000) / 10)} سانتی‌متر`;
 
@@ -116,6 +123,7 @@ export default function ProductViewer({ product }: Props) {
   const arSessionStartedRef = useRef(false);
   const viewerRef = useRef<HTMLElement | null>(null);
   const mainRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => { if (viewMode === "3d") void loadModelViewer(); }, [viewMode]);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [usingNativeFs, setUsingNativeFs] = useState(false);
   const [showDims, setShowDims] = useState(true);

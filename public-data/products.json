@@ -1,47 +1,5 @@
 [
   {
-    "id": "cmxlozcy500e5kh1sv1wjehtz",
-    "slug": "وجترین-_ybk2y",
-    "name": "وجترین",
-    "shortDescription": null,
-    "fullDescription": "كدو گريل شده, بادمجان گريل شده، سس پستو، موزارلا، قارچ",
-    "price": 900000,
-    "isPinned": false,
-    "pinOrder": null,
-    "viewCount": 0,
-    "tags": [],
-    "material": null,
-    "colors": [],
-    "seller": {
-      "id": "cmv6qp1vu000pd21s18z3do45",
-      "slug": "pibo-vem-nu",
-      "storeName": "pibo"
-    },
-    "images": [
-      {
-        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/images/SqHcqULEl2up11Eb.webp",
-        "isPrimary": true
-      }
-    ],
-    "models": [
-      {
-        "kind": "GLB",
-        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/K9HuxfxI5aButH2Q.glb"
-      },
-      {
-        "kind": "USDZ",
-        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/Bh8eo32sNdvyznju.usdz"
-      }
-    ],
-    "dimensions": {
-      "widthM": 0.3,
-      "heightM": 0.02,
-      "depthM": 0.3,
-      "realWorldScale": true
-    },
-    "publishedAt": "2026-12-13T10:21:44.164Z"
-  },
-  {
     "id": "cmxlotk4500dbkh1sjg4ccmrb",
     "slug": "سالامی-cg8uke",
     "name": "سالامی",
@@ -407,7 +365,7 @@
     "price": 125000000,
     "isPinned": true,
     "pinOrder": 1,
-    "viewCount": 91,
+    "viewCount": 87,
     "tags": [],
     "material": "choob va parche",
     "colors": [
@@ -444,5 +402,47 @@
       "realWorldScale": true
     },
     "publishedAt": "2026-10-09T04:45:55.758Z"
+  },
+  {
+    "id": "cmxlozcy500e5kh1sv1wjehtz",
+    "slug": "وجترین-_ybk2y",
+    "name": "وجترین",
+    "shortDescription": null,
+    "fullDescription": "كدو گريل شده, بادمجان گريل شده، سس پستو، موزارلا، قارچ",
+    "price": 900000,
+    "isPinned": false,
+    "pinOrder": null,
+    "viewCount": 0,
+    "tags": [],
+    "material": null,
+    "colors": [],
+    "seller": {
+      "id": "cmv6qp1vu000pd21s18z3do45",
+      "slug": "pibo-vem-nu",
+      "storeName": "pibo"
+    },
+    "images": [
+      {
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/images/SqHcqULEl2up11Eb.webp",
+        "isPrimary": true
+      }
+    ],
+    "models": [
+      {
+        "kind": "GLB",
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/K9HuxfxI5aButH2Q.glb"
+      },
+      {
+        "kind": "USDZ",
+        "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/Bh8eo32sNdvyznju.usdz"
+      }
+    ],
+    "dimensions": {
+      "widthM": 0.3,
+      "heightM": 0.02,
+      "depthM": 0.3,
+      "realWorldScale": true
+    },
+    "publishedAt": null
   }
 ]

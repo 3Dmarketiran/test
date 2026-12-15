@@ -1,50 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T23:04:59.439Z",
-  "version": "b816ac0a",
+  "generatedAt": "2026-12-13T10:20:59.062Z",
+  "version": "7933a0f5",
   "products": [
-    {
-      "id": "cmxlozcy500e5kh1sv1wjehtz",
-      "slug": "وجترین-_ybk2y",
-      "name": "وجترین",
-      "shortDescription": null,
-      "fullDescription": "كدو گريل شده, بادمجان گريل شده، سس پستو، موزارلا، قارچ",
-      "price": 900000,
-      "isPinned": false,
-      "pinOrder": null,
-      "viewCount": 0,
-      "tags": [],
-      "material": null,
-      "colors": [],
-      "seller": {
-        "id": "cmv6qp1vu000pd21s18z3do45",
-        "slug": "pibo-vem-nu",
-        "storeName": "pibo"
-      },
-      "images": [
-        {
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/images/SqHcqULEl2up11Eb.webp",
-          "isPrimary": true
-        }
-      ],
-      "models": [
-        {
-          "kind": "GLB",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/K9HuxfxI5aButH2Q.glb"
-        },
-        {
-          "kind": "USDZ",
-          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/Bh8eo32sNdvyznju.usdz"
-        }
-      ],
-      "dimensions": {
-        "widthM": 0.3,
-        "heightM": 0.02,
-        "depthM": 0.3,
-        "realWorldScale": true
-      },
-      "publishedAt": "2026-12-13T10:21:44.164Z"
-    },
     {
       "id": "cmxlotk4500dbkh1sjg4ccmrb",
       "slug": "سالامی-cg8uke",
@@ -411,7 +369,7 @@
       "price": 125000000,
       "isPinned": true,
       "pinOrder": 1,
-      "viewCount": 91,
+      "viewCount": 87,
       "tags": [],
       "material": "choob va parche",
       "colors": [
@@ -448,21 +406,51 @@
         "realWorldScale": true
       },
       "publishedAt": "2026-10-09T04:45:55.758Z"
+    },
+    {
+      "id": "cmxlozcy500e5kh1sv1wjehtz",
+      "slug": "وجترین-_ybk2y",
+      "name": "وجترین",
+      "shortDescription": null,
+      "fullDescription": "كدو گريل شده, بادمجان گريل شده، سس پستو، موزارلا، قارچ",
+      "price": 900000,
+      "isPinned": false,
+      "pinOrder": null,
+      "viewCount": 0,
+      "tags": [],
+      "material": null,
+      "colors": [],
+      "seller": {
+        "id": "cmv6qp1vu000pd21s18z3do45",
+        "slug": "pibo-vem-nu",
+        "storeName": "pibo"
+      },
+      "images": [
+        {
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/images/SqHcqULEl2up11Eb.webp",
+          "isPrimary": true
+        }
+      ],
+      "models": [
+        {
+          "kind": "GLB",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/K9HuxfxI5aButH2Q.glb"
+        },
+        {
+          "kind": "USDZ",
+          "url": "https://api.3dmarketiran.ir/api/public/assets/products/cmxlozcy500e5kh1sv1wjehtz/models/Bh8eo32sNdvyznju.usdz"
+        }
+      ],
+      "dimensions": {
+        "widthM": 0.3,
+        "heightM": 0.02,
+        "depthM": 0.3,
+        "realWorldScale": true
+      },
+      "publishedAt": null
     }
   ],
   "sellers": [
-    {
-      "id": "cmv6qp1vu000pd21s18z3do45",
-      "slug": "pibo-vem-nu",
-      "storeName": "pibo",
-      "description": "رستوران پیبو",
-      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv6qp1vu000pd21s18z3do45/logo/xQxxWHiOvWRwgUUv.jpeg",
-      "themeColor": "#087F83",
-      "contactEmail": "pizzapibo@gmail.com",
-      "contactPhone": "",
-      "address": "تبریز، ولیعصر، خیابان فروغی، به سمت فلکه همافر، روبروی مسجد",
-      "socialLinks": {}
-    },
     {
       "id": "cmv2io3rl001jer2a2ks8zmlc",
       "slug": "آرتیکا-گالری-oy4xyc",
@@ -485,6 +473,18 @@
       "contactEmail": "3dmobl@gmail.com",
       "contactPhone": "09123456789",
       "address": "تهران ولیعصر",
+      "socialLinks": {}
+    },
+    {
+      "id": "cmv6qp1vu000pd21s18z3do45",
+      "slug": "pibo-vem-nu",
+      "storeName": "pibo",
+      "description": "رستوران پیبو",
+      "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv6qp1vu000pd21s18z3do45/logo/xQxxWHiOvWRwgUUv.jpeg",
+      "themeColor": "#087F83",
+      "contactEmail": "pizzapibo@gmail.com",
+      "contactPhone": "",
+      "address": "تبریز، ولیعصر، خیابان فروغی، به سمت فلکه همافر، روبروی مسجد",
       "socialLinks": {}
     }
   ],
@@ -514,6 +514,19 @@
       "trafficLimitGb": 150,
       "categoryId": "plan-cat-semi",
       "sortOrder": 21,
+      "features": {}
+    },
+    {
+      "id": "final-semi-professional-180",
+      "name": "Semi-Professional · ۶ ماهه",
+      "durationDays": 180,
+      "price": 14700000,
+      "discountPct": 0,
+      "productLimit": 30,
+      "storageLimitMb": 1536,
+      "trafficLimitGb": 150,
+      "categoryId": "plan-cat-semi",
+      "sortOrder": 22,
       "features": {}
     },
     {

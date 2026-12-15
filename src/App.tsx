@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -9,20 +9,21 @@ import {
 import Layout from "./components/Layout";
 
 import Home from "./pages/Home";
-import Products from "./pages/Products";
-import SeoLanding from "./pages/SeoLanding";
-import ProductDetail from "./pages/ProductDetail";
-import SellerStore from "./pages/SellerStore";
-import Search from "./pages/Search";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Plans from "./pages/Plans";
+const Products = lazy(() => import("./pages/Products"));
+const SeoLanding = lazy(() => import("./pages/SeoLanding"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const SellerStore = lazy(() => import("./pages/SellerStore"));
+const Search = lazy(() => import("./pages/Search"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Plans = lazy(() => import("./pages/Plans"));
 import NotFound from "./pages/NotFound";
-import { BlogList, BlogPostPage } from "./pages/Blog";
-import Support from "./pages/Support";
-import ArExperience from "./pages/ArExperience";
-import Saved from "./pages/Saved";
-import Legal from "./pages/Legal";
+const BlogList = lazy(() => import("./pages/Blog").then((m) => ({ default: m.BlogList })));
+const BlogPostPage = lazy(() => import("./pages/Blog").then((m) => ({ default: m.BlogPostPage })));
+const Support = lazy(() => import("./pages/Support"));
+const ArExperience = lazy(() => import("./pages/ArExperience"));
+const Saved = lazy(() => import("./pages/Saved"));
+const Legal = lazy(() => import("./pages/Legal"));
 
 import { DataProvider, useData } from "./lib/data";
 import { applyBranding } from "./lib/theme";
@@ -56,6 +57,7 @@ function BrandedApp() {
     <>
       <ScrollToTop />
 
+      <Suspense fallback={null}>
       <Routes>
         <Route element={<Layout />}>
           {/* Home */}
@@ -126,6 +128,7 @@ function BrandedApp() {
           />
         </Route>
       </Routes>
+      </Suspense>
     </>
   );
 }

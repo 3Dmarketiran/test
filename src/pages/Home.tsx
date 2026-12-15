@@ -444,6 +444,7 @@ export default function Home() {
                       }}
                     >
                       <div
+                        className="featured-store-name"
                         style={{
                           fontWeight: 800,
                           lineHeight: 1.5,
@@ -457,6 +458,7 @@ export default function Home() {
 
                       {seller.description && (
                         <div
+                          className="featured-store-desc"
                           style={{
                             marginTop: 3,
                             fontSize: ".82rem",

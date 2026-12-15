@@ -1,0 +1,31 @@
+/* Loaded last. Lighter rendering for Android / Windows and a cleaner mobile 3D view. */
+
+/* Store names on the home page: always readable on the card background */
+html body .featured-store-card .featured-store-name{color:#0E4D3F!important;-webkit-text-fill-color:#0E4D3F!important;opacity:1!important}
+html body .featured-store-card .featured-store-desc{color:#4C6F63!important;-webkit-text-fill-color:#4C6F63!important;opacity:1!important}
+html body .featured-store-card:hover .featured-store-name{color:#0B7A5A!important;-webkit-text-fill-color:#0B7A5A!important}
+
+/* 3D stage: drop the GPU-heavy extras (drop-shadow filter, 3D perspective, endless animations).
+   model-viewer already draws its own soft shadow (shadow-intensity). */
+.product-main-3d{perspective:none!important;transform-style:flat!important}
+.product-main-3d::before,.product-main-3d::after{display:none!important;animation:none!important}
+.product-main-3d model-viewer,.product-main-3d.is-preloaded model-viewer{filter:none!important;animation:none!important;transform:none!important}
+.product-main-3d .product-model-loading{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(247,249,252,.9)!important}
+model-viewer{--poster-color:transparent;contain:layout paint}
+
+/* Fewer blur layers everywhere (very costly on mid-range Android and integrated Windows GPUs) */
+@media (max-width:900px),(pointer:coarse){
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important}}
+
+/* Mobile 3D viewer: taller square stage, compact controls, nothing clipped when zooming in */
+@media (max-width:800px){
+  .product-viewer-ref__main.is-3d-mode:not(.is-fullscreen){aspect-ratio:1 / 1!important;min-height:min(92vw,520px)!important;border-radius:18px!important;overflow:hidden}
+  .product-main-3d model-viewer{touch-action:pan-y}
+  .viewer-zoom{top:10px!important;inset-inline-start:10px!important;gap:6px!important}
+  .viewer-zoom button{width:36px!important;height:36px!important;font-size:18px!important}
+  .product-viewer-ref__main.is-fullscreen .viewer-zoom{top:calc(10px + env(safe-area-inset-top,0px))!important}
+  .fs-close{top:calc(10px + env(safe-area-inset-top,0px))}
+  .fs-panel{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}

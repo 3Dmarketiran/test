@@ -1,17 +1,5 @@
 [
   {
-    "id": "cmv6qp1vu000pd21s18z3do45",
-    "slug": "pibo-vem-nu",
-    "storeName": "pibo",
-    "description": "رستوران پیبو",
-    "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv6qp1vu000pd21s18z3do45/logo/xQxxWHiOvWRwgUUv.jpeg",
-    "themeColor": "#087F83",
-    "contactEmail": "pizzapibo@gmail.com",
-    "contactPhone": "",
-    "address": "تبریز، ولیعصر، خیابان فروغی، به سمت فلکه همافر، روبروی مسجد",
-    "socialLinks": {}
-  },
-  {
     "id": "cmv2io3rl001jer2a2ks8zmlc",
     "slug": "آرتیکا-گالری-oy4xyc",
     "storeName": "آرتیکا گالری",
@@ -33,6 +21,18 @@
     "contactEmail": "3dmobl@gmail.com",
     "contactPhone": "09123456789",
     "address": "تهران ولیعصر",
+    "socialLinks": {}
+  },
+  {
+    "id": "cmv6qp1vu000pd21s18z3do45",
+    "slug": "pibo-vem-nu",
+    "storeName": "pibo",
+    "description": "رستوران پیبو",
+    "logoUrl": "https://api.3dmarketiran.ir/api/public/assets/sellers/cmv6qp1vu000pd21s18z3do45/logo/xQxxWHiOvWRwgUUv.jpeg",
+    "themeColor": "#087F83",
+    "contactEmail": "pizzapibo@gmail.com",
+    "contactPhone": "",
+    "address": "تبریز، ولیعصر، خیابان فروغی، به سمت فلکه همافر، روبروی مسجد",
     "socialLinks": {}
   }
 ]
