@@ -15,7 +15,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://api.3dmarketiran.ir" crossorigin />
     <link rel="preload" href="%BASE_URL%public-data/catalog.json" as="fetch" type="application/json" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Vazirmatn:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Vazirmatn:wght@400;500;700;800&display=swap" /></noscript>
     <title>مارکت سه‌بعدی ایران | نمایش محصولات با 3D و AR — 3DMarketIran</title>
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:site_name" content="3DMarketIran" />
@@ -29,7 +30,7 @@
     <style>
       .site-preloader-static{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#F4F8F6;color:#103B46;}
       .site-preloader-static__content{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px;}
-      .site-preloader-static img{display:block;width:clamp(118px,22vw,190px);height:clamp(118px,22vw,190px);object-fit:contain;animation:preloader-float 1.55s ease-in-out infinite;filter:drop-shadow(0 18px 34px rgba(16,59,70,.16));}
+      .site-preloader-static img{display:block;width:clamp(118px,22vw,190px);height:clamp(118px,22vw,190px);object-fit:contain;animation:preloader-float 1.55s ease-in-out infinite;}
       .site-preloader-static__line{width:min(150px,46vw);height:3px;border-radius:99px;background:#e2e7ef;overflow:hidden;}
       .site-preloader-static__line span{display:block;width:42%;height:100%;border-radius:99px;background:#103B46;animation:preloader-line 1.05s ease-in-out infinite;}
       @keyframes preloader-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.015)}}
